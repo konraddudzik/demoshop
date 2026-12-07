@@ -1,0 +1,14 @@
+<section id="s{{loop.index}}" class="blog">
+    <div class="wrapper">
+        <div class="project-tiles">
+            <div class="blog__list">
+                <div class="sw__blog">
+                    {% for post in posts %}
+                        {% include ['tease-'~post.post_type~'.twig', 'tease.twig'] %}        
+                    {% endfor %}
+                </div>
+                {% include 'partial/pagination.twig' %}
+            </div>
+        </div>
+    </div>
+</section>

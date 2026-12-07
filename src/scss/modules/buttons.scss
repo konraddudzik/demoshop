@@ -1,0 +1,350 @@
+@use "./mixins" as *;
+@use "./variables" as *;
+
+.button{
+    padding:10px 25px;
+    position: relative;
+    width: 260px;
+    display: block;
+    text-align: center;
+    &--primary{
+        padding: 15px 40px;
+        background-color: #000;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1em;
+        display: flex;
+        align-items: center;
+        color: #FFFFFF;
+        border: 1px solid $accent-color;
+        width: auto;
+        text-transform: uppercase;
+        max-width: 260px;
+        text-align: center;
+        justify-content: center;
+        border-radius: 0px;
+        &:hover{
+            background-color: #fff;
+            transition-duration: 0.2s;
+            border-color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+    }
+    &--main{
+        padding: 15px 20px;
+        background-color: #fff;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1em;
+        display: flex;
+        align-items: center;
+        color: $accent-color;
+        border: 1px solid $accent-color;
+        width: auto;
+        text-transform: uppercase;
+        max-width: 260px;
+        text-align: center;
+        justify-content: center;
+        border-radius: 0px;
+        &:hover{
+            color: #fff;
+            background-color: $navy;
+            transition-duration: 0.2s;
+            border-color: $navy;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+    }
+    &--arrow{
+        background-color: #B2CA46;
+        color: #fff;
+        padding: 16px 32px;
+        font-family: Raleway;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.3em;
+        width: auto;
+        transition-duration: 0.2s;
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+        svg{
+            margin-left: 10px;
+            transition-duration: 0.2s;
+        }
+        &:hover{
+            transition-duration: 0.2s;
+            padding-right: 22px;
+            color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            svg{
+                transition-duration: 0.2s;
+                margin-left: 20px;
+            }
+        }
+    }
+    &--arrowblue{
+        background-color: #1391B6;
+        color: #fff;
+        padding: 16px 32px;
+        font-family: Raleway;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.3em;
+        width: auto;
+        transition-duration: 0.2s;
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+        svg{
+            margin-left: 10px;
+            transition-duration: 0.2s;
+        }
+        &:hover{
+            transition-duration: 0.2s;
+            padding-right: 22px;
+            color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            svg{
+                transition-duration: 0.2s;
+                margin-left: 20px;
+            }
+        }
+    }
+    &--download{
+        background-color: $yellow;
+        color: #fff;
+        padding: 16px 32px;
+        font-family: Raleway;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.3em;
+        border-radius: 4px;
+        width: auto;
+        display: inline-block;
+        transition-duration: 0.2s;
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+        svg{
+            margin-left: 10px;
+            transition-duration: 0.2s;
+        }
+        &:hover{
+            transition-duration: 0.2s;
+            padding-right: 22px;
+            color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            svg{
+                transition-duration: 0.2s;
+                margin-left: 20px;
+            }
+        }
+    }
+    &--empty{
+        background-color: rgba(255,255,255,0) !important;
+        border: 1px solid $gold;
+        padding: 10px 25px;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.3em;
+        display: flex;
+        align-items: center;
+        color: $black;
+        width: auto;
+        max-width: 260px;
+        text-align: center;
+        justify-content: center;
+        border-radius: 0px;
+        &:hover{
+            color: $black;
+            transition-duration: 0.2s;
+            background-color: $gold !important ;
+            &.button--arrow{
+                background-color: rgba(255,255,255,1) !important;
+                color: $green;
+            }
+        }
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+    }
+    &--white{
+        background-color: rgba(255,255,255,1) !important;
+        border: 2px solid $green;
+        padding: 16px 32px;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.3em;
+        display: flex;
+        align-items: center;
+        color: #000;
+        width: auto;
+        max-width: 260px;
+        text-align: center;
+        justify-content: center;
+        border-radius: 4px;
+        &:hover{
+            color: #fff;
+            transition-duration: 0.2s;
+            background-color: $green !important ;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            &.button--arrow{
+                background-color: rgba(255,255,255,1) !important;
+                color: $green;
+            }
+        }
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+    }
+    &--emptyyellow{
+        background-color: rgba(255,255,255,1) !important;
+        border: 2px solid $yellow;
+        padding: 16px 32px;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.3em;
+        display: flex;
+        align-items: center;
+        color: $yellow;
+        width: auto;
+        text-align: center;
+        justify-content: center;
+        display: inline-block;
+        border-radius: 4px;
+        &:hover{
+            transition-duration: 0.2s;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            color: $yellow;
+            &.button--arrow{
+                background-color: rgba(255,255,255,1) !important;
+                color: $yellow;
+            }
+        }
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+    }
+    &--yellow{
+        background-color: $yellow !important;
+        border: 2px solid $yellow;
+        padding: 16px 32px;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.3em;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        width: auto;
+        text-align: center;
+        justify-content: center;
+        display: inline-block;
+        border-radius: 4px;
+        &:hover{
+            transition-duration: 0.2s;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            color: #fff;
+            background-color: #000 !important;
+            border: 2px solid #fff;
+            &.button--arrow{
+                background-color: rgba(255,255,255,1) !important;
+                color: $yellow;
+            }
+        }
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+    }
+    &--emptywhite{
+        background-color: rgba(255,255,255,0) !important;
+        border: 2px solid #fff;
+        padding: 16px 32px;
+        text-align: center;
+        font-family: 'Raleway';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.3em;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        width: auto;
+        text-align: center;
+        justify-content: center;
+        display: inline-block;
+        border-radius: 4px;
+        &:hover{
+            transition-duration: 0.2s;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            color: #000;
+            background-color: #fff !important;
+        }
+        @include to (600px){
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+    }
+    &--align{
+        &-center{
+            margin: 0 auto;
+            display: flex;
+            max-width: 80%;
+            text-align: center;
+            justify-content: center;
+            @include to (1288px){
+                max-width: 96%;
+            }
+        }
+    }
+    &.max-width1{
+        max-width: unset !important;
+    }
+}
+.mainbtn{
+    padding: 10px 25px;
+    background-color: $blue;
+    color: #FFF;
+    font-family: "Raleway";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%; /* 125% */
+    transition-duration: 0.2s;
+    &:hover{
+        background-color: $accent_color;
+        transition-duration: 0.2s;
+        color: #fff;
+    }
+}

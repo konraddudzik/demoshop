@@ -1,0 +1,13 @@
+{
+    "name": "acf/obserwuj",
+    "title": "obserwuj",
+    "description": "obserwuj",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["obserwuj","media", "sociale"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

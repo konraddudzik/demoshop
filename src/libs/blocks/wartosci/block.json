@@ -1,0 +1,13 @@
+{
+    "name": "acf/wartosci",
+    "title": "wartosci",
+    "description": "wartosci",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["wartosci", "ikony"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "acf/counts",
+    "title": "counts",
+    "description": "counts",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["counts", "liczby", "odliczanie"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

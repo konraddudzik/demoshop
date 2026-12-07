@@ -1,0 +1,54 @@
+@use "bootstrap" as *;
+@use "../../node_modules/swiper/swiper.css";
+@use "../../node_modules/swiper/modules/pagination.css";
+@use "../../node_modules/swiper/modules/navigation.css";
+@use "../../node_modules/lightbox2/dist/css/lightbox.css";
+// @use '~aos/dist/aos.css';
+
+
+@use 'modules/mixins.scss' as *; 
+@use 'modules/variables.scss' as *; 
+@use 'modules/struct.scss' as *; 
+@use 'modules/helpers.scss' as *; 
+@use 'modules/typo.scss' as *; 
+@use 'modules/buttons.scss' as *; 
+
+@use 'partials/header.scss' as *; 
+@use 'partials/footer.scss' as *; 
+@use 'partials/other.scss' as *; 
+@use 'partials/aos.css' as *; 
+
+@use 'partials/home/sekcjatop.scss' as *; 
+@use 'partials/home/hero.scss' as *; 
+@use 'partials/home/ob.scss' as *; 
+@use 'partials/home/swyr.scss' as *; 
+@use 'partials/home/partnerzy.scss' as *; 
+@use 'partials/home/przedpo.scss' as *; 
+
+@use 'partials/pages/blog.scss' as *; 
+@use 'partials/pages/singlepost.scss' as *; 
+@use 'partials/pages/error.scss' as *; 
+@use 'partials/pages/realizacje.scss' as *; 
+@use 'partials/pages/ctaform.scss' as *; 
+@use 'partials/pages/kontakt.scss' as *; 
+@use 'partials/pages/wartosci.scss' as *; 
+@use 'partials/pages/certy.scss' as *; 
+@use 'partials/pages/cta.scss' as *; 
+@use 'partials/pages/ikony.scss' as *; 
+@use 'partials/pages/singlereal.scss' as *; 
+@use 'partials/pages/galslider.scss' as *; 
+@use 'partials/pages/counts.scss' as *; 
+@use 'partials/pages/cytat.scss' as *; 
+@use 'partials/pages/jd.scss' as *; 
+@use 'partials/pages/za.scss' as *; 
+@use 'partials/pages/realtop.scss' as *; 
+@use 'partials/pages/tbi.scss' as *; 
+@use 'partials/pages/proces.scss' as *; 
+@use 'partials/pages/tctf.scss' as *; 
+@use 'partials/pages/team.scss' as *; 
+@use 'partials/pages/marki.scss' as *; 
+@use 'partials/pages/infob.scss' as *; 
+@use 'partials/pages/galeria.scss' as *; 
+@use 'partials/pages/ins.scss' as *; 
+
+

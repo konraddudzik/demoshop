@@ -1,0 +1,62 @@
+{# menucats.twig – obsługa do 4 poziomu #}
+
+<div class="cats_menu-dropdown">
+
+	{# === LEWA kolumna – poziom 1 (rodzice) === #}
+	<ul class="cats_menu__left" role="navigation" aria-label="nawigacja kategorii">
+	{% for cat in items %}
+		<li
+			class="cats_menu__parent{% if loop.first %} is-active{% endif %} {% if cat.children|length %} parent{% endif %}"
+			data-target="#cats-{{ cat.id }}">
+			<a href="{{ cat.link }}">
+			
+				<span class="cats_menu__label">
+					{% if cat.meta('icon') %}
+					{% set ic = cat.meta('icon') %}
+						<img src="{{ic.url}}" alt="{{cat.title}}">
+					{% endif %}
+					{{ cat.title }}
+				</span>
+			</a>
+		</li>
+	{% endfor %}
+</ul>
+
+	{# === PRAWA część – panele dla aktywnego rodzica === #}
+	<div class="cats_menu__right">
+		{% for cat in items %}
+			<div
+				id="cats-{{ cat.id }}"
+				class="cats_menu__panel{% if loop.first %} is-visible{% endif %}">
+
+				{% for lvl2 in cat.children %}
+					<div class="lvl2-group">
+						<h3 class="lvl2-heading">
+							<a href="{{ lvl2.link }}">{{ lvl2.title }}</a>
+						</h3>
+
+						<ul class="lvl3-list">
+							{% for lvl3 in lvl2.children %}
+								<li>
+									<a href="{{ lvl3.link }}">{{ lvl3.title }}</a>
+
+									{# === Poziom 4 – jeśli istnieje === #}
+									{% if lvl3.children %}
+										<ul class="lvl4-list">
+											{% for lvl4 in lvl3.children %}
+												<li>
+													<a href="{{ lvl4.link }}">{{ lvl4.title }}</a>
+												</li>
+											{% endfor %}
+										</ul>
+									{% endif %}
+								</li>
+							{% endfor %}
+						</ul>
+					</div>
+				{% endfor %}
+
+			</div>
+		{% endfor %}
+	</div>
+</div>

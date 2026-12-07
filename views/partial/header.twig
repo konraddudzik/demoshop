@@ -1,0 +1,86 @@
+<header id="header" class="wrapperx">
+    <div class="header__top">
+        <div class="wrapper">
+            <div class="header__top--ins header__top--ins1">
+            {% if szablon.telefon %}
+                <a href="tel:{{szablon.telefon}}" class="header__top--link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M7.22471 9.75203C7.87302 11.0774 8.9474 12.1469 10.2758 12.7892C10.3729 12.8353 10.4804 12.8552 10.5877 12.8471C10.6949 12.839 10.7982 12.8031 10.8874 12.7429L12.8433 11.4387C12.9298 11.381 13.0293 11.3458 13.1328 11.3363C13.2364 11.3268 13.3407 11.3433 13.4362 11.3842L17.0954 12.9524C17.2197 13.0052 17.3234 13.097 17.3911 13.2139C17.4587 13.3308 17.4865 13.4665 17.4702 13.6006C17.3546 14.5056 16.913 15.3374 16.2282 15.9403C15.5434 16.5432 14.6624 16.8758 13.75 16.8758C10.9321 16.8758 8.22957 15.7564 6.23699 13.7638C4.24442 11.7713 3.125 9.06876 3.125 6.25083C3.12505 5.33847 3.45765 4.4574 4.06053 3.77261C4.66341 3.08782 5.49523 2.64625 6.40023 2.5306C6.53431 2.51437 6.67002 2.54216 6.78693 2.60977C6.90384 2.67738 6.99561 2.78116 7.04841 2.90546L8.61798 6.56779C8.65858 6.66252 8.67512 6.76582 8.66614 6.86849C8.65715 6.97116 8.62291 7.07002 8.56648 7.15625L7.26676 9.14217C7.2076 9.2315 7.17263 9.33466 7.16526 9.44155C7.15789 9.54844 7.17838 9.65542 7.22471 9.75203V9.75203Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{szablon.telefon}}
+                </a>
+            {% endif %}
+            {% if szablon.mail %}
+                <a href="mailto:{{szablon.mail}}" class="header__top--link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M2.5 4.375H17.5V15C17.5 15.1658 17.4342 15.3247 17.3169 15.4419C17.1997 15.5592 17.0408 15.625 16.875 15.625H3.125C2.95924 15.625 2.80027 15.5592 2.68306 15.4419C2.56585 15.3247 2.5 15.1658 2.5 15V4.375Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 4.375L10 11.25L2.5 4.375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{szablon.mail}}
+                </a>
+            {% endif %}
+            </div>
+            <div class="header__top--ins header__top--ins2">
+            {% if szablon.telefon2 %}
+                <a href="tel:{{szablon.telefon2}}" class="header__top--link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M7.22471 9.75203C7.87302 11.0774 8.9474 12.1469 10.2758 12.7892C10.3729 12.8353 10.4804 12.8552 10.5877 12.8471C10.6949 12.839 10.7982 12.8031 10.8874 12.7429L12.8433 11.4387C12.9298 11.381 13.0293 11.3458 13.1328 11.3363C13.2364 11.3268 13.3407 11.3433 13.4362 11.3842L17.0954 12.9524C17.2197 13.0052 17.3234 13.097 17.3911 13.2139C17.4587 13.3308 17.4865 13.4665 17.4702 13.6006C17.3546 14.5056 16.913 15.3374 16.2282 15.9403C15.5434 16.5432 14.6624 16.8758 13.75 16.8758C10.9321 16.8758 8.22957 15.7564 6.23699 13.7638C4.24442 11.7713 3.125 9.06876 3.125 6.25083C3.12505 5.33847 3.45765 4.4574 4.06053 3.77261C4.66341 3.08782 5.49523 2.64625 6.40023 2.5306C6.53431 2.51437 6.67002 2.54216 6.78693 2.60977C6.90384 2.67738 6.99561 2.78116 7.04841 2.90546L8.61798 6.56779C8.65858 6.66252 8.67512 6.76582 8.66614 6.86849C8.65715 6.97116 8.62291 7.07002 8.56648 7.15625L7.26676 9.14217C7.2076 9.2315 7.17263 9.33466 7.16526 9.44155C7.15789 9.54844 7.17838 9.65542 7.22471 9.75203V9.75203Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{szablon.telefon2}}
+                </a>
+            {% endif %}
+            {% if szablon.mail2 %}
+                <a href="mailto:{{szablon.mail2}}" class="header__top--link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M2.5 4.375H17.5V15C17.5 15.1658 17.4342 15.3247 17.3169 15.4419C17.1997 15.5592 17.0408 15.625 16.875 15.625H3.125C2.95924 15.625 2.80027 15.5592 2.68306 15.4419C2.56585 15.3247 2.5 15.1658 2.5 15V4.375Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 4.375L10 11.25L2.5 4.375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{szablon.mail2}}
+                </a>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="header">
+        <div class="header__wrapper wrapper content-wrapper">
+            <div class="header__left">
+                <div class="header__logo" role="banner">
+                    <a class="header__logo__link" href="{{ site.url }}" rel="home">
+                        <img src="{{ Image(szablon.logo).src }}" alt="{{ site.name }}">
+                    </a>
+                </div>
+                <div class="header__left--box">
+                    <div class="header__menu-wrapper">
+                        {% include 'menu.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header__mobile">
+                <div class="header__hamburger">
+                    <svg class="ham hamRotate ham8" viewBox="0 0 100 100" width="55">
+                        <path class="line top" d="m 30,33 h 40 c 3.722839,0 7.5,3.126468 7.5,8.578427 0,5.451959 -2.727029,8.421573 -7.5,8.421573 h -20" />
+                        <path class="line middle" d="m 30,50 h 40" />
+                        <path class="line bottom" d="m 70,67 h -40 c 0,0 -7.5,-0.802118 -7.5,-8.365747 0,-7.563629 7.5,-8.634253 7.5,-8.634253 h 20" />
+                    </svg>
+                </div>
+                <div class="header__mobile-menu">
+                            <div class="header__menu-wrapper">
+                                <div class="header__menu-content" id="menu1">
+                    {% include 'menumobile.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+                </div>
+                            </div>
+                        </div>
+                        <div class="mobileswap">
+                <div class="menumobilebtn">
+                    {% include 'menu-btn.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+                </div>
+                                    
+                        
+                        </div>
+
+                {# <div class="menumobileextra">  {% include 'menuextra.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}</div> #}
+            </div>
+        </div>
+    </div>
+</header>

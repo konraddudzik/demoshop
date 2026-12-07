@@ -1,0 +1,194 @@
+@use "./mixins" as *;
+@use "./variables" as *;
+// body{
+//     background-color: #151515 !important;
+// }
+#content {
+    overflow: hidden;
+}
+.wrapper {
+    max-width: 1430px;
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+    @include to (1441px){
+        max-width: 1240px;
+        padding: 0 10px;
+    }
+    @include to ($breakpoint-md){
+        padding: 0 10px;
+    }
+}
+.wp-block-columns {
+    max-width: 1430px;
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+    @include to ($breakpoint-md){
+        padding: 0 10px;
+    }
+    &.alignwide{
+        max-width: 1586px;
+    }
+    &.alignfull{
+        max-width: unset;
+        padding-left: 0;
+        padding: 0;
+        @include to ($breakpoint-md){
+            padding: 0px;
+        }
+    }
+}
+.wrapper_inside {
+    max-width: 1302px;
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+    @include to ($breakpoint-md){ 
+        padding: 0 10px;
+    }
+}
+.wrapper_low {
+    max-width: 1002px;
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+    @include to ($breakpoint-md){ 
+        padding: 0 10px;
+    }
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+.wp-block-separator{
+    max-width: 60%;
+    margin-left: 0;
+}
+.section__title,
+.is-style-section__title{
+    font-family: 'Raleway';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 52px;
+    line-height: 1.3em;
+    color: $black;
+    margin-bottom: 0;
+    position: relative;
+    @include to (1290px){
+        font-size: 34px;
+    }
+    @include to (920px){
+        font-size: 24px;
+    }
+    &--center{
+        text-align: center;
+    }
+    &--upper{
+        text-transform: uppercase;
+    }
+    &--after{
+        padding-top: 25px;
+        &::after{
+            width: 95px;
+            height: 2px;
+            background-color: $blue;
+            position: absolute;
+            content: '';
+            left: 0;
+            top: 0;
+        }
+    }
+    b{
+        font-weight: 700;
+    }
+    &.section__title--center{
+        &.section__title--after{
+            &:after{
+                width: 100px;
+                left: calc(50% - 50px);
+            }
+        }
+    }
+    &--big{
+        font-size: 48px;
+        @include to (1200px){
+            font-size: 36px;
+        }
+        @include to (920px){
+            font-size: 24px;
+        }
+    }
+    &--low{
+        font-size: 32px;
+        font-weight: 300;
+        @include to (1200px){
+            font-size: 22px;
+        }
+        @include to (920px){
+            font-size: 20px;
+        }
+    }
+}
+body{
+    background: #fff;
+}
+.oc{
+    ul{
+        margin-bottom: 0;
+        padding-bottom: 20px;
+        list-style-type: circle;
+        li{
+            color: #101010;
+            font-family: Roboto;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            margin-bottom: 10px;
+            &::marker{
+                color: $accent-color;
+            }
+        }
+    }
+}
+.soloimg{
+    padding-top: 40px;
+    padding-bottom: 40px;
+    &__img{
+        display: flex;
+        justify-content: center;
+        img{
+            max-width: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+    }
+}
+.section-full-right {
+  width: 100vw;
+  position: relative;
+  @include to (720px){
+    width: 100%;
+  }
+  .section-inner {
+        max-width: 1920px; 
+        padding: 0 ;
+        margin-right: calc(50% - 715px);
+        margin-left: 0;
+        @include to(1281px) {
+            max-width: 1260px;
+            width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+        @include to ($breakpoint-md){
+            padding: 0 5px;
+        }
+    }
+}
+
+
+
+

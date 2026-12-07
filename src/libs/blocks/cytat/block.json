@@ -1,0 +1,13 @@
+{
+    "name": "acf/cytat",
+    "title": "Cytat - figma",
+    "description": "cytat",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["cytat", "realizacja"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

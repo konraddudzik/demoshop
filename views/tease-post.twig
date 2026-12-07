@@ -1,0 +1,30 @@
+{% extends "tease.twig" %}
+
+{% block content %}
+	<div class="sw__post">
+		<div class="sw__image">
+			{% if post.thumbnail.src %}
+				<a href="{{post.link}}">
+					<img src="{{ post.thumbnail.src }}" />
+				</a> 
+			{% endif %}
+		</div>
+		<div class="sw__content">
+			<div class="sw__meta">
+				<div class="sw__meta--data">{{post.date}}</div>
+				<div class="sw__meta--cats">
+					{% for post_cat in post.categories %}
+						{% if loop.last	 %}
+							<a href="{{post_cat.link}}">{{post_cat.name}}</a>
+						{% else %}
+							<a href="{{post_cat.link}}">{{post_cat.name}}</a>,    
+						{% endif %}
+					{% endfor %}        
+				</div>
+			</div>
+			<h3 class="sw__title"><a href="{{post.link}}">{{ post.title| excerpt(10) }}</a></h3>
+			<div class="sw__desc">{{ post.excerpt({ words:15, read_more: " " }) }}</div>
+			<a class="sw__btn mainbtn" href="{{post.link}}">Czytaj więcej</a>
+		</div>
+	</div>
+{% endblock %}

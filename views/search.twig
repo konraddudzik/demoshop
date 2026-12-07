@@ -1,0 +1,41 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="separator"></div>
+<section id="s{{loop.index}}" class="bread">
+    <div class="wrapper">
+        <div class="single__top--bread">
+            {% apply shortcodes %}
+                [wpseo_breadcrumb]
+            {% endapply  %}
+        </div>
+    </div>
+</section>
+<div class="wrapper">
+  <h3 class="section__title section__title--after">Wyniki wyszukiwania dla: {{ fn('get_search_query') }}</h3>
+</div>
+  <div class="separator"></div>
+  <div class="blog">
+    <div class="wrapper allblog">
+          {% if posts|length > 0 %}
+            <div class="sw__wrap" >
+                <div class="sw__colpost sw__colpost--lows">
+                    {% for post in posts %}
+                        {% include ['tease-post.twig', 'tease.twig'] %}        
+                    {% endfor %}
+                </div>
+            </div>
+          {% else %}
+            <p>Przepraszamy, nie znaleziono żadnych wyników dla wyszukiwania: "{{ function('get_search_query') }}"</p>
+            <div class="separator"></div>
+            <a href="/baza-wiedzy/" class="mainbtn">Wróć</a>
+            <div class="separator"></div>
+          {% endif %}
+        </div>
+        {% if posts|length > 0 %}
+          {% include 'partial/pagination.twig' with { pagination: posts.pagination({show_all: false, mid_size: 3, end_size: 2}) } %}
+        {% endif %}
+      
+  </div>
+{% endblock %}
+

@@ -1,0 +1,128 @@
+$green: #24554D;
+$green-0: #44d7b6;
+$black: #130B09;
+$black-0: #333F48;
+$black-1: #262525;
+$top-section-bgcolor: rgba(51,63,72,0.2);
+$gray: #827e78;
+$gray-1: #e4e4e4;
+$gray-2: #B6B8BD;
+$gradient: linear-gradient(to bottom, $gray, #000);
+$red : rgba(255, 60, 66, 1);
+$accent-color: #EACA7A;
+$accent-color3: #CD8C66;
+$dark-blue: #142444;
+$dark-blue2: #022663;
+$navy: #00214E;
+$mainc: #F3F2ED;
+$primary_color: #221c13;
+$accent_color2: #00214E;
+$blue: #0863C6;
+$yellow: #e7c51b;
+$f1: "Raleway";
+$gold: #EACA7A;
+$light: #F9F3E8;
+
+$color_1: rgba(51,51,49,0.7) ;
+$color_2: rgba(111,146,140,0.7) ;
+$color_3: rgba(23,65,69,0.8) ;
+$color_4: #424743 ;
+$color_5: #E0D8D6 ;
+$color_6: #E4E4E4 ;
+
+
+$size10: 0.625rem;
+$size11: 0.6875rem;
+$size12: 0.75rem;
+$size13: 0.8125rem;
+$size14: 0.875rem;
+$size15: 0.9375rem;
+$size16: 1rem;
+$size17: 1.0625rem;
+$size18: 1.125rem;
+$size19: 1.1875rem;
+$size20: 1.25rem;
+$size21: 1.3125rem;
+$size22: 1.375rem;
+$size23: 1.4375rem;
+$size24: 1.5rem;
+$size25: 1.5625rem;
+$size26: 1.625rem;
+$size27: 1.6875rem;
+$size28: 1.75rem;
+$size29: 1.8125rem;
+$size30: 1.875rem;
+$size31: 1.9375rem;
+$size32: 2rem;
+$size33: 2.0625rem;
+$size34: 2.125rem;
+$size35: 2.1875rem;
+$size36: 2.25rem;
+$size37: 2.3125rem;
+$size38: 2.375rem;
+$size39: 2.4375rem;
+$size40: 2.5rem;
+$size41: 2.5625rem;
+$size42: 2.625rem;
+$size43: 2.6875rem;
+$size44: 2.75rem;
+$size45: 2.8125rem;
+$size46: 2.875rem;
+$size47: 2.9375rem;
+$size48: 3rem;
+$size49: 3.0625rem;
+$size50: 3.125rem;
+$size51: 3.1875rem;
+$size52: 3.25rem;
+$size53: 3.3125rem;
+$size54: 3.375rem;
+$size55: 3.4375rem;
+$size56: 3.5rem;
+$size57: 3.5625rem;
+$size58: 3.625rem;
+$size59: 3.6875rem;
+$size60: 3.75rem;
+$size61: 3.8125rem;
+$size62: 3.875rem;
+$size63: 3.9375rem;
+$size64: 4rem;
+$size65: 4.0625rem;
+$size66: 4.125rem;
+$size67: 4.1875rem;
+$size68: 4.25rem;
+$size69: 4.3125rem;
+$size70: 4.375rem;
+$size71: 4.4375rem;
+$size72: 4.5rem;
+$size73: 4.5625rem;
+$size74: 4.625rem;
+$size75: 4.6875rem;
+$size76: 4.75rem;
+$size77: 4.8125rem;
+$size78: 4.875rem;
+$size79: 4.9375rem;
+$size80: 5rem;
+$breakpoint-xxl : 1920px;
+$breakpoint-xl : 1500px;
+$breakpoint-lg : 1300px;
+$breakpoint-ml : 1150px;
+$breakpoint-md : 980px;
+$breakpoint-sm : 768px;
+$breakpoint-xs : 500px;
+
+$breakpoints: (
+  "xl\\+" "screen and (min-width: #{$breakpoint-xl})",
+  "lg\\+" "screen and (min-width: #{$breakpoint-lg})",
+  "md\\+" "screen and (min-width: #{$breakpoint-md})",
+  "sm\\+" "screen and (min-width: #{$breakpoint-sm})",
+  "xs\\+" "screen and (min-width: #{$breakpoint-xs})",
+
+  "xl-" "screen and (max-width: #{$breakpoint-xl - 1px})",
+  "lg-" "screen and (max-width: #{$breakpoint-lg - 1px})",
+  "md-" "screen and (max-width: #{$breakpoint-md - 1px})",
+  "sm-" "screen and (max-width: #{$breakpoint-sm - 1px})",
+
+  "lg" "screen and (min-width: #{$breakpoint-lg - 1px}) and (max-width: #{$breakpoint-xl - 1px})",
+  "md" "screen and (min-width: #{$breakpoint-md - 1px}) and (max-width: #{$breakpoint-lg - 1px})",
+  "sm" "screen and (min-width: #{$breakpoint-sm - 1px}) and (max-width: #{$breakpoint-md - 1px})",
+);

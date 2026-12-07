@@ -1,0 +1,13 @@
+{
+    "name": "acf/realizacje3",
+    "title": "realizacje3",
+    "description": "realizacje3",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["realizacje3", "realizacja"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

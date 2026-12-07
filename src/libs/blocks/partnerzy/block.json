@@ -1,0 +1,13 @@
+{
+    "name": "acf/partnerzy",
+    "title": "partnerzy",
+    "description": "partnerzy",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["partnerzy", "logotypy", "zaufali"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

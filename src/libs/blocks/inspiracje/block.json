@@ -1,0 +1,13 @@
+{
+    "name": "acf/inspiracje",
+    "title": "Galeria inspiracji",
+    "description": "inspiracje",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["galeria","inspiracje","hotspot"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

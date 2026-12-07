@@ -1,0 +1,13 @@
+{
+    "name": "acf/twocolicon2",
+    "title": "twocolicon2",
+    "description": "twocolicon2",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["twocolicon2", "ikony"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

@@ -1,0 +1,65 @@
+@use "../../modules/index" as *;
+.zaufali{
+    .swiper-wrapper{
+        display: flex;
+        align-items: center;
+    }
+    &__lt{
+        color: $black;
+        font-family: $f1;
+        text-align: center;
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.1em; /* 108.696% */
+        @include to (1320px){
+            font-size: 42px;
+        }
+        @include to (600px){
+            font-size: 38px;
+        }
+        b{
+            color: $accent_color;
+            font-family: $f1;
+            font-size: 48px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.1em; /* 108.696% */
+            @include to (1320px){
+                font-size: 42px;
+            }
+            @include to (600px){
+                font-size: 38px;
+            }
+        }
+    }
+    &__top{
+        margin-bottom: 40px;
+    }
+    &__item{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        width: calc(100% / 4 - 10px);
+        @include to (920px){
+            padding: 10px;
+        }
+        img{
+            max-width: 100%;
+            max-height: 80px;
+            object-fit: contain;
+            object-position: center;
+        }
+    }
+}
+.zaufali{
+    &__row{
+        @include from (920px){
+            .swiper-wrapper{
+                flex-wrap: wrap;
+                
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "acf/section-top",
+    "title": "Sekcja top",
+    "description": "Sekcja top",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["breadcrumb", "sekcja top", "okruszki"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

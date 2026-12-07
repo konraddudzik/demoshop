@@ -1,0 +1,77 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    {% set term_title = term ? term.title : szablon.naglowek_archiva_blog %}
+	<section id="s{{loop.index}}" class="sectiontoprow">
+    {% if term.meta('termimgacf') %}
+		<div class="sectiontop" style="background-image:url('{{ term.meta('termimgacf').url }}');">
+    {% else %}
+		<div class="sectiontop" style="background-image:url('{{szablon.obrazek_archiva_blog.url}}');">
+    {% endif %}
+			<div class="wrapper sectiontop__wrapper">
+				<div class="sectiontop--bread">
+					{% apply shortcodes %}
+						[wpseo_breadcrumb]
+					{% endapply  %}
+				</div>
+				<h1 class="sectiontop__t">
+                {{ term_title }}</h1>
+			</div>
+		</div>
+	</section>   
+
+	<div class="separator"></div>
+	<div class="separator"></div>
+	<div class="wrapper">
+		<div class="section__desc section__desc--center section__desc--max800">
+            {% if term.meta('termdescacf') %}
+                {{term.meta('termdescacf')}}
+            {% else %}
+                {{szablon.opis_archiva_blog}}        
+            {% endif %}
+        </div>
+	</div>
+	<div class="separator"></div>
+	<div class="separator"></div>
+    {% if not is_paged %}
+            <div class="blogtop">
+                <div class="wrapper">
+                    <div class="blogtop__l">
+                        <div class="blogtop__cats">
+                            {% apply shortcodes %}
+                                [post_cat_top]
+                            {% endapply %}
+                        </div>
+					</div>
+                    <div class="blogtop__r">
+                        <div class="blogtop__search">
+                            {% apply shortcodes %}
+                                [searchpost]
+                            {% endapply %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+      {% endif %}
+    
+    <div class="separator"></div>
+	<div class="blog">
+		<div class="wrapper allblog">
+			<div class="sw__wrap" >
+                <div class="sw__colpost sw__colpost--lows">
+					{% for post in posts %}
+						{% include ['tease-'~post.post_type~'.twig', 'tease.twig'] %}        
+					{% endfor %}
+				</div>
+                {% include 'partial/pagination.twig' with { pagination: posts.pagination({show_all: false, mid_size: 3, end_size: 2}) } %}
+			</div>
+		</div>
+	</div>
+    <div class="separator"></div>
+    {% if not is_paged %}
+        <div class="wrapper">
+            <div class="section__desc">{{ term.description }}</div>
+        </div>
+    {% endif %}
+    <div class="separator"></div>
+{% endblock %}

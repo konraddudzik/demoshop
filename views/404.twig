@@ -1,0 +1,37 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	
+	<div class="error404__row" style="background-image:url('{{theme.link}}/assets/gfx/error.jpg);">
+		<div class="wrapper">
+			<div class="error404__bread">
+				<div class="wrapper">
+					<div class="st__bread">
+						{% apply shortcodes %}
+							[wpseo_breadcrumb]
+						{% endapply  %}
+					</div>
+				</div>
+			</div>
+			<div class="error404__wrap">
+				<div class="error404__text">
+					<h2 class="section__title">404</h2>
+					<h3 class="section__title">Błąd strony</h3>
+					<div class="error404__desc section__desc">Podana strona nie istnieje. Upewnij się, że wpisany adres<br /> jest poprawny lub przejdź do strony głównej.</div>
+					<div class="hero__btnrow">
+						<a href="/" class="hero__btn">
+							STRONA GŁÓWNA
+							<svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31" fill="none">
+							<path d="M6.95898 15.8163H23.408M17.7141 21.5102L23.408 15.8163L17.7141 10.1224" stroke="#130B09"/>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+	
+
+            
+{% endblock %}

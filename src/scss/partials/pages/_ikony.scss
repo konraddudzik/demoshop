@@ -1,0 +1,187 @@
+@use "../../modules/index" as *;
+.ikony{
+    &__row{
+        margin-top: 50px;
+    }
+    &__item{
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: calc(25% - 10px);
+        margin: 5px;
+        margin-bottom: 20px;
+        min-height: 370px;
+        @include to (1284px){
+            width: calc(33% - 10px);
+        }
+        @include to (724px){
+            width: calc(50% - 10px);
+        }
+        @include to (724px){
+            width: 100%;
+            padding: 0;
+            min-height: unset;
+        }
+        &--img{
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+            img{
+                height: 100%;
+                width: auto;
+                object-fit: contain;
+            }
+        }
+        &--t{
+            color: #1D1D1B;
+            font-family: "Montserrat";
+            font-size: 22px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.3em; /* 138.462% */
+            letter-spacing: 0.52px;
+            margin-bottom: 10px;
+            @include to (1444px){
+                font-size: 20px;
+            }
+            @include to (1284px){
+                font-size: 18px;
+            }
+        }
+        &--desc{
+            color: #333;
+            font-family: "Raleway";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.3em; /* 138.462% */
+            letter-spacing: 0.52px;
+            margin-bottom: 20px;
+        }
+        &--btn{
+
+        }
+    }
+    &__row{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        &--3{
+            .ikony__item{
+                width: calc(33% - 10px);
+                @include to (1284px){
+                    width: calc(33% - 10px);
+                }
+                @include to (724px){
+                    width: calc(50% - 10px);
+                }
+                @include to (724px){
+                    width: 100%;
+                    padding: 20px 10px;
+                }
+            }
+        }
+    }
+}
+
+.ikonytext{
+    position: relative;
+    padding-bottom: 50px;
+    &::after{
+        width: 100%;
+        height: 30%;
+        left: 0;
+        top: 70%;
+        content: '';
+        position: absolute;
+        background-color: #F9F3E8 ;
+        z-index: 0;
+    }
+    .wrapper{
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        @include to (1200px){
+            flex-wrap: wrap;
+        }
+    }
+    &__col{
+        width: calc(40% - 15px);
+        @include to (1200px){
+            width: 100%;
+            margin-bottom: 30px;
+        }
+    }
+    &__row{
+        width: calc(60% - 15px);
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        position: relative;
+        z-index: 4;
+        flex-wrap: wrap;
+        @include to (1200px){
+            width: 100%;
+        }
+    }
+    &__item{
+        padding: 24px;
+        display: flex;
+        border: 1px solid $gold;
+        background-color: #fff;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: calc(33% - 10px);
+        margin: 5px;
+        margin-bottom: 20px;
+        @include to (1284px){
+            width: calc(33% - 10px);
+        }
+        @include to (724px){
+            width: calc(50% - 10px);
+        }
+        @include to (600px){
+            width: 100%;
+            min-height: unset;
+        }
+        &--img{
+            width: 35px;
+            height: 35px;
+            margin-bottom: 15px;
+            img{
+                height: 100%;
+                width: auto;
+                object-fit: contain;
+            }
+        }
+        &--t{
+            color: #1D1D1B;
+            font-family: "Montserrat";
+            font-size: 22px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.3em; /* 138.462% */
+            letter-spacing: 0.52px;
+            margin-bottom: 10px;
+            @include to (1444px){
+                font-size: 20px;
+            }
+            @include to (1284px){
+                font-size: 18px;
+            }
+        }
+        &--desc{
+            color: #333;
+            font-family: "Raleway";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.3em; /* 138.462% */
+            letter-spacing: 0.52px;
+        }
+    }
+}

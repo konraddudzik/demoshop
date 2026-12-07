@@ -1,0 +1,13 @@
+{
+    "name": "acf/slider-wyr",
+    "title": "slider wyrozniajace",
+    "description": "slider-wyr",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["slider-wyr", "wyroznia"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

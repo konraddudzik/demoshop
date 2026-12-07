@@ -1,0 +1,165 @@
+@use "../../modules/index" as *;
+.ins{
+    &__top{
+        position: relative;
+        margin-bottom: 80px;
+        &--box{
+            position: absolute;
+            top: 50%;
+            left: 25%;
+            width: 50%;
+            background-color: #fff;
+            border-bottom: 5px solid $red;
+            z-index: 3;
+            height: 55%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            @include to (1280px){
+                width: 60%;
+                left: 20%;
+            }
+            @include to (600px){
+                width: 90%;
+                left: 5%;
+                top: 10%;
+                height: 100%;
+            }
+        }
+        &--image{
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+    .masonry-grid {
+        column-count: 3;
+        column-gap: 15px;
+        @include to (980px){
+            column-count: 2;
+        }
+        @include to (600px){
+            column-count: 1;
+        }
+    }
+
+    .masonry-item {
+        break-inside: avoid;
+        margin-bottom: 15px;
+        img{
+            max-width: 100%;
+            max-height: 100%;
+        }
+    }
+
+    .hotspot-wrapper {
+        position: relative;
+    }
+
+    .hotspot {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .hotspot__dot {
+        width: 32px;
+        height: 32px;
+        background: rgba(255,255,255,0);
+        border: 1px solid white;
+        display: block;
+        border-radius: 50%;
+        position: relative;
+        &::after{
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            left: calc(50% - 7px);
+            top: calc(50% - 7px);
+            background-color: #fff;
+            content: '';
+            position: absolute;
+        }
+        &:hover{
+            background-color: $accent_color;
+        }
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev{
+        background-color: #fff;
+        border: 1px solid #000;
+        width: 44px;
+        height: 44px;
+        opacity: 0.7;
+        @include to (600px){
+            bottom: 0px;
+            top: unset;
+        }
+        &:hover{
+            opacity: 1;
+        }
+        &::after{
+            font-size:22px;
+            color: #000;
+        }
+    }
+}
+.hotspot-popup {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    z-index: 999;
+    background: white;
+    padding: 10px;
+    border: 1px solid #ccc;
+    display: none;
+    width: 290px;
+    @include to (600px){
+        left:0 !important;
+    }
+}
+
+.hotspot-popup.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .hotspot-popup__content{
+        margin-left: 10px;
+        width: calc(100% - 140px);
+        .hotspot-popup__title{
+            color: #000;
+            font-family: "Raleway";
+            font-size: $size18;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 1.3em; /* 177.778% */
+            text-transform: uppercase;
+        }
+        .hotspot-popup__text{
+            color: #58595B;
+            font-family: "Raleway";
+            font-size: $size12;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.1em; /* 155.556% */
+        }
+        .hotspot-popup__link{
+            color: var(--granat, #000);
+            text-align: center;
+            font-family: "Raleway";
+            font-size: $size14;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            text-transform: uppercase;
+        }
+    }
+    img{
+        width: 130px;
+    }
+}

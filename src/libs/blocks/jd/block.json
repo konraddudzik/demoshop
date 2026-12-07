@@ -1,0 +1,13 @@
+{
+    "name": "acf/jd",
+    "title": "jak_dzialamy",
+    "description": "jak działamy",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["jd", "jak", "dzialamy"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

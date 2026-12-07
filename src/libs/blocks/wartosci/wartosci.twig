@@ -1,0 +1,22 @@
+<section class="wart">
+    <div class="wrapper">
+        <div class="wart__col">
+            <h3 class="section__lowtitle section__lowtitle--after">{{fields.t}}</h3>
+            <div class="section__desc">{{fields.desc}}</div>
+        </div>
+        <div class="wart__col">
+            <div class="wart__icons">
+                {% for i in fields.ikony %}
+                    <div class="wart__icon">
+                        <div class="wart__icon--img">
+                            {% include 'elements/image.twig' with {img:i.ikona} only %} 
+                        </div>
+                        <div class="wart__icon--t">{{i.t}}</div>
+                        <div class="wart__icon--desc">{{i.desc}}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>   
+

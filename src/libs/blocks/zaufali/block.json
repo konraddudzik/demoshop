@@ -1,0 +1,13 @@
+{
+    "name": "acf/zaufali",
+    "title": "zaufali",
+    "description": "zaufali",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["zaufali", "loga"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

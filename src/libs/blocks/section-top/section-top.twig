@@ -1,0 +1,13 @@
+<section id="s{{loop.index}}" class="sectiontoprow">
+    <div class="sectiontop" style="background-image:url('{{fields.tlo.url}}');">
+        <div class="wrapper sectiontop__wrapper">
+            <div class="sectiontop--bread">
+                {% apply shortcodes %}
+                    [wpseo_breadcrumb]
+                {% endapply  %}
+            </div>
+            <h1 class="sectiontop__t">{{fields.tytul}}</h1>
+        </div>
+    </div>
+</section>   
+

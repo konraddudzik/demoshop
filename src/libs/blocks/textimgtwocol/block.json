@@ -1,0 +1,13 @@
+{
+    "name": "acf/textimgtwocol",
+    "title": "Dwie kolumny - zdjecie text",
+    "description": "textimgtwocol",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["textimgtwocol", "text", "obraz", "kolumny"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

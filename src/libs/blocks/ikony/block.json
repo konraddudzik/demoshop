@@ -1,0 +1,13 @@
+{
+    "name": "acf/ikony",
+    "title": "ikony",
+    "description": "ikony",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["ikony", "usługi"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

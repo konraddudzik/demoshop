@@ -1,0 +1,9 @@
+{% if items %}
+    <ul class="menuf" role="navigation" aria-label="Stopka nawigacja">
+        {% for item in items %}
+            <li class="{{ item.classes | join(' ') }}">
+                <a data-ga-event="Footer_Nav" target="{{ item.target }}" href="{{ item.link }}">{{ item.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

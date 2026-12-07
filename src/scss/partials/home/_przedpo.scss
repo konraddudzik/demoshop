@@ -1,0 +1,211 @@
+@use "../../modules/index" as *;
+.ba-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* albo Twoje zdjęcie */
+  overflow: hidden;
+}
+
+.ba-slider img {
+  width: 100%;
+  display: block;
+}
+
+/* oba obrazy 100% NA STAŁE */
+.ba-before,
+.ba-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BEFORE na spodzie */
+.ba-before {
+  z-index: 1;
+}
+
+/* AFTER jako overlay z maską */
+.ba-after {
+  z-index: 2;
+  clip-path: inset(0 50% 0 0); /* START */
+}
+
+/* linia */
+.ba-handle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+//   background: #fff;
+  z-index: 33;
+  pointer-events: none;
+  svg{
+    position: absolute;
+    left: -22px;
+    top: calc(50% - 24px);
+  }
+  &::after{
+    width: 100%;
+    height: calc(50% - 24px);
+    left: 0;
+    top: 0;
+    position: absolute;
+    content:'';
+    background-color: #fff;
+  }
+  &::before{
+    width: 100%;
+    height: calc(50% - 24px);
+    left: 0;
+    bottom: 0;
+    position: absolute;
+    content:'';
+    background-color: #fff;
+  }
+}
+
+/* slider pełny overlay */
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+.przedpo{
+    background: #F9F3E8;
+    @include to (600px){
+        padding-bottom: 30px;
+    }
+    .wrappers{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        @include to (1000px){
+            flex-wrap: wrap;
+        }
+    }
+    &__l{
+        width: 70%;
+        @include to (1000px){
+            width: 100%;
+            order: 2;
+        }
+    }
+    &__r{
+        width: 30%;
+        padding: 60px 30px;
+        @include to (1000px){
+            width: 100%;
+            order: 1;
+            padding: 60px 20px 20px 20px;
+        }
+    }
+    &__btnrow{
+        margin-top: 30px;
+        a{
+            text-transform: uppercase;
+        }
+    }
+    &__arrows{
+        display: flex;
+        margin-top: 50px;
+        align-items: center;
+        justify-content: flex-start;
+        &--dk{
+            @include to (980px){
+                display: none;
+            }
+        }
+        &--mobile{
+            display: none;
+            @include to (980px){
+                display: flex;
+            }
+        }
+        & > div{
+            margin-right: 30px;
+            display: block;
+            cursor: pointer;
+            opacity: 0.4;
+            transition-duration: 0.2s;
+            &:hover{
+                transition-duration: 0.2s;
+                opacity: 1;
+            }
+        }
+    }
+    &__pe{
+        position: absolute;
+        top: calc(50% - 24px);
+        background: rgba(255, 255, 255, 0.20);
+        padding: 12px 30px;
+        color: #FFF;
+        font-family: Raleway;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        text-transform: uppercase;
+        @include to (600px){
+            font-size: 13px;
+            padding: 10px 13px;
+        }
+        &--przed{
+            left: 0;
+            z-index: 3;
+        }
+        &--po{
+            left: unset;
+            z-index: 3;
+            right: 0;
+        }
+    }
+    &__content{
+        position: absolute;
+        z-index: 4;
+        bottom: 40px;
+        left: 60px;
+        @include to (720px){
+            position: relative;
+            bottom: 0;
+            left: 0;
+            margin-top: 30px;
+        }
+        &--desc{
+            color: #FAF7F0;
+            font-family: Raleway;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            @include to (720px){
+                color: $black;
+            }
+        }
+        &--t{
+            color: #FFF;
+            font-family: Montserrat;
+            font-size: $size36;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.3em; /* 172.222% */
+            margin-top: 20px;
+            @include to (720px){
+                color: $black;
+                font-size: $size20;
+                margin-top: 10px;
+            }
+        }
+    }
+}
+.przedporeal{
+    padding-top: 50px;
+}

@@ -1,0 +1,104 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<section id="s{{loop.index}}" class="sectiontoprow">
+		<div class="sectiontop" style="background-image:url('{{post.thumbnail.src}}');">
+			<div class="wrapper sectiontop__wrapper">
+				<div class="sectiontop--bread">
+					{% apply shortcodes %}
+						[wpseo_breadcrumb]
+					{% endapply  %}
+				</div>
+				<h1 class="sectiontop__t">{{post.title}}</h1>
+			</div>
+		</div>
+	</section>   
+	<div class="content-wrapper-real wrapper stickparent">
+		<article class="post-type-{{ post.post_type }}" id="post-{{ post.ID }}">
+				<div class="re__top">
+					<div class="re__attrs">
+						{% if author %}
+							<span class="re__attr">
+								<b>Autor:</b> {{ author.name }}
+							</span>
+						{% endif %}
+
+						{% if post.categories %}
+							<span class="re__attr">
+								<b>Kategorie:</b> 
+								{% for post_cat in post.categories %}
+									<a href="{{post_cat.link}}">{{post_cat.name}}</a>
+								{% endfor %}   
+							</span>
+						{% endif %}
+
+						{% if typ_uslugi_terms %}
+							<span class="re__attr">
+								<b>Typ usługi:</b> {{ typ_uslugi_terms | map(t => t.name) | join(', ') }}
+							</span>
+						{% endif %}
+						<span class="re__attr">
+						<b>Data publikacji:</b>	<time datetime="{{ post.date|date('Y-m-d') }}">{{ post.date }}</time>
+						</span>
+					</div>
+				</div>
+			<div class="single__wrapper">
+				<div class="single__content">
+					<section class="article-content">
+						<div class="article-body">
+							{{post.content}}
+						</div>
+					</section>
+					<div class="socialshare">
+					{% apply shortcodes %}
+						[socialshare]
+					{% endapply %}
+					</div>
+				</div>
+			</div>
+		</article>
+		<div class="rightside stickchild">
+			{% apply shortcodes %}
+				[ez-toc]
+			{% endapply %}
+		</div>
+	</div><!-- /content-wrapper -->
+	{% if otherpost|length %}
+	<div class="separator"></div>
+	<div class="separator"></div>
+		<h3 class="section__lowtitle section__lowtitle--center section__lowtitle--after">Powiązane artykuły</h3>
+		<div class="separator"></div>
+		<div class="blog">
+			<div class="wrapper allblog">
+				<div class="sw__wrap" >
+					<div class="sw__colpost sw__colpost--lows">
+						{% for post in otherpost %}
+							{% include ['tease-'~post.post_type~'.twig', 'tease.twig'] %}        
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+			</div>
+	{% endif %}
+	<section class="cta">
+    <div class="cta__bg">
+        {% include 'elements/image.twig' with {img:szablon.cta.bg} only %} 
+    </div>
+    <div class="wrapper">
+        <h3 class="section__lowtitle section__lowtitle--center section__lowtitle--after">Skontaktuj się z ekspertami demoshop Industry!</h3>
+        <div class="cta__btns">
+            <a href="tel:{{szablon.telefon}}" class="cta__btn1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M12.7334 4.56396C13.1098 4.5184 13.4917 4.59557 13.8203 4.78467C14.1076 4.95006 14.3409 5.19356 14.4951 5.48486L14.5566 5.61279L17.6953 12.937L17.6963 12.938C17.81 13.2028 17.8562 13.4917 17.8311 13.7788C17.8059 14.0661 17.71 14.3433 17.5518 14.5845H17.5508L14.9932 18.4917L14.6699 18.8179L14.9062 19.2983C16.1536 21.8343 18.2105 23.8826 20.752 25.1187L21.1387 25.3062L21.4961 25.0679L25.4092 22.4595L25.4102 22.4585C25.6518 22.2969 25.9302 22.199 26.2197 22.1724C26.5093 22.1458 26.8012 22.1912 27.0684 22.3062L27.0693 22.3071L34.3877 25.4438V25.4429C34.7357 25.5927 35.0258 25.8518 35.2148 26.1802C35.4039 26.5088 35.481 26.8897 35.4355 27.2661C35.1863 29.1944 34.2444 30.9665 32.7852 32.2515C31.3245 33.5376 29.4453 34.2475 27.499 34.2495C15.5072 34.249 5.75026 24.4923 5.75 12.5005L5.75879 12.1362C5.84328 10.3209 6.54328 8.58366 7.74902 7.21436C9.03373 5.75557 10.8048 4.81251 12.7324 4.56299L12.7334 4.56396Z" stroke="white" stroke-width="1.5"/>
+                </svg>
+                {{szablon.telefon}}
+            </a>
+            <a href="/kontakt/" class="mainbtn cta__btn2">
+                Zapytaj o ofertę
+            </a>
+        </div>
+    </div>
+</section>   
+
+            
+{% endblock %}

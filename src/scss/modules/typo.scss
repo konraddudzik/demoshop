@@ -1,0 +1,158 @@
+@use "./mixins" as *;
+@use "./variables" as *;
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 100;
+    src: url(../../assets/fonts/Raleway-ExtraLight.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 300;
+    src: url(../../assets/fonts/Raleway-Light.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 400;
+    src: url(../../assets/fonts/Raleway-Regular.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 500;
+    src: url(../../assets/fonts/Raleway-Medium.woff2);
+    font-display: swap; 
+}
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 600;
+    src: url(../../assets/fonts/Raleway-SemiBold.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 700;
+    src: url(../../assets/fonts/Raleway-Bold.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 900; 
+    src: url(../../assets/fonts/Raleway-ExtraBold.woff2);
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 300;
+    src: url(../../assets/fonts/Montserrat-Light.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 400;
+    src: url(../../assets/fonts/Montserrat-Regular.woff2);
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 500;
+    src: url(../../assets/fonts/Montserrat-Medium.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 600;
+    src: url(../../assets/fonts/Montserrat-SemiBold.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    src: url(../../assets/fonts/Montserrat-Bold.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 900; 
+    src: url(../../assets/fonts/Montserrat-ExtraBold.woff2);
+    font-display: swap;
+}
+
+* {
+    font-family: "Raleway", sans-serif;
+    color: #1D1D1B; 
+}
+a {
+    color: inherit;
+    text-decoration: inherit;
+    transition: all 0.2s;
+    &:hover {
+        color: $black-0;
+        transition-duration: 0.2s;
+        text-decoration: none;
+        &::after{
+            width: 100%;
+            transition-duration: 0.3s;
+        }
+    }
+}
+@mixin after_link {
+    position: relative;
+    &::before{
+        width: 0;
+        height: 3px;
+        background-color: $accent-color;
+        position: absolute;
+        bottom: -21.5px;
+        left: 0;
+        content: '';
+        transition-duration: 0.2s;
+    }
+    &:hover{
+         &::before{
+            width: 100%;
+            transition-duration: 0.3s;
+        }
+    }
+}
+@mixin after_link_active {
+    position: relative;
+    &::before{
+        height: 1px;
+        background-color: $black-0;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        content: '';
+        transition-duration: 0.2s;
+        width: 100%;
+    }
+    &:hover{
+         &::before{
+            transition-duration: 0.3s;
+            height: 2px;
+        }
+    }
+}
+.center *{
+    text-align: center;
+    max-width: 814px;
+    margin: 0 auto;
+}

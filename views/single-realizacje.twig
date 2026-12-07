@@ -1,0 +1,62 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <section id="s{{loop.index}}" class="sectiontoprow">
+		<div class="sectiontop sectionrealtop" style="background-image:url('{{post.thumbnail.src}}');">
+			<div class="wrapper sectiontop__wrapper">
+				<div class="sectiontop--bread">
+					{% apply shortcodes %}
+						[wpseo_breadcrumb]
+					{% endapply  %}
+				</div>
+                {# {% set terms = post.terms('obszar') %} #}
+                <div class="sectionrealtop__content">
+                {% if obszar_terms %}
+                    <div class="real__content--obszar">
+                        {% for term in obszar_terms %}
+                            <a href="{{ term.link }}">{{ term.name }}</a>{% if not loop.last %} / {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+				<h1 class="sectionrealtop__t">{{post.title}}</h1>
+                </div>
+			</div>
+		</div>
+	</section>  
+	    <div class="content-wrapper">
+        <article class="post-type-{{ post.type }}" id="post-{{ post.id }}">
+            <section class="article-content">
+                <div class="article-body">{{ post.content }}</div>
+            </section>
+            {% if otherpost|length %}
+                <div class="otherpost">
+                    <div class="wrapper">
+                        <div class="separator"></div>
+                        <div class="section__title">Podobne <b>realizacje</b></div>
+                        <div class="real3">
+                            <div class="reals">
+                                <div class="reals__list">
+                                    {% for post in otherpost %}
+                                        <div class="reals__item">
+                                            {% include ['tease-realizacje.twig', 'tease.twig'] %}        
+                                        </div>
+                                    {% endfor %}
+                                    {# {% include 'partial/pagination.twig' %} #}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="realmidbtn">
+                            <a href="/realizacje/" class="button button--empty" target="">
+                                Zobacz Realizacje
+                                <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31" fill="none">
+                                <path d="M6.95898 15.8163H23.408M17.7141 21.5102L23.408 15.8163L17.7141 10.1224" stroke="#130B09"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    <div class="separator"></div>
+                </div>
+                </div>
+            {% endif %}
+        </article>
+    </div>
+{% endblock %}

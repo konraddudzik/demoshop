@@ -1,0 +1,13 @@
+{
+    "name": "acf/przedporeal",
+    "title": "przedporeal",
+    "description": "przedporeal",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["przed", "po", "realizacja"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

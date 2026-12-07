@@ -1,0 +1,43 @@
+<section class="ins" id="ins">
+    <div class="galeria__top">
+        <div class="section__lowtitle section__lowtitle--after">{{fields.t2}}</div>
+        <div class="section__title">{{fields.t}}</div>
+        
+    </div>
+    <div class="ins__row masonry-grid">
+        {% for m in fields.galeria %}
+            {% set image = Image(m.zdjecie) %}
+            <div class="ins__item masonry-item">
+            <div class="hotspot-wrapper">
+                <a rel="lightbox[gal]" class="ins__item--foto" href="{{ image.src }}">
+                <img src="{{ image.src('large') }}" alt="{{ image.alt }}">
+                </a>
+                {# HOTSPOTY #}
+                {% for h in m.hotspoty %}
+                <div 
+                    class="hotspot" 
+                    style="top: {{ h.y }}%; left: {{ h.x }}%;" 
+                    data-title="{{ h.tytul }}"
+                    data-text="{{ h.tekst }}"
+                    data-image="{{ h.miniatura.url }}"
+                    data-link="{{ h.link.url }}"
+                >
+                    <span class="hotspot__dot"></span>
+                </div>
+                {% endfor %}
+            </div>
+            </div>
+        {% endfor %}
+        </div>
+
+        {# POJEDYNCZY POPUP #}
+        <div class="hotspot-popup hidden">
+        
+        <div class="hotspot-popup__content">
+            <strong class="hotspot-popup__title"></strong>
+            <p class="hotspot-popup__text"></p>
+            <a href="https://jadar.pl/" class="hotspot-popup__link">WIĘCEJ</a>
+        </div>
+        <img src="" class="hotspot-popup__image" alt="">
+        </div>
+</section>

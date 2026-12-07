@@ -1,0 +1,317 @@
+@use "./mixins" as *;
+@use "./variables" as *;
+.d-f{
+    display: flex;
+}
+.jc-c{
+    justify-content: center;
+}
+.jc-sb{
+    justify-content: space-between;
+}
+.ai-c{
+    align-items: center;
+}
+.ai-start{
+    align-items: flex-start;
+}
+.fw-w{
+    flex-wrap: wrap;
+}
+.width-50{
+    width: calc(50% - 15px);
+    @include to (980px){
+        width: 100%;
+    }
+}
+html{
+    overflow-y: scroll;
+    position: relative;
+    @include scrollbar($black,#f5f5f5);
+}
+*{
+    &:focus{
+        outline: none !important;
+    }
+}
+*{
+    &:focus{
+        outline: none !important;
+    }
+}
+.hide_from_sm{
+    @include from ($breakpoint-sm){
+        display: none;
+    }
+}
+.hide_to_sm{
+    @include to ($breakpoint-sm){
+        display: none;
+    }
+}
+.is-style-section__desc,
+.section__desc{
+    color: #333;
+    font-family: 'Raleway';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.32px;
+    line-height: 1.5em;
+    a{ 
+        transition-duration: 0.2s;
+        text-decoration: underline;
+        &:hover{
+            transition-duration: 0.2s;
+            text-decoration: none;
+        }
+    }
+    &--bold{
+        font-weight: 700;
+    }
+    &--center{
+        text-align: center;
+    }
+    &--max800{
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    &--max500{
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+.wp-block-spacer{
+    @include to (720px){
+        max-height: 25px;
+    }
+}
+.max800{
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.max500{
+    padding-left: 10px;
+    padding-right: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.nopadd{
+    padding-left: 0;
+    padding-right: 0;
+}
+.is-style-section__title--varylow{
+    color: #191919;
+    font-family: "Raleway";
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.3em; /* 138.462% */
+    letter-spacing: 0.52px;
+    @include to (1111px){
+        font-size: 20px;
+    }
+    &.has-blue-color{
+        color: #0863C6;
+    }
+}
+.is-style-section__title--lowcenter{
+    color: $gold;
+    font-family: "Raleway";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.3em;
+    letter-spacing: 0.84px;
+    margin-bottom: 15px;
+    position: relative;
+    text-align: center;
+    padding-left: 55px;
+    &::after{
+        width: 45px;
+        height: 1px;
+        background-color: $gold;
+        position: absolute;
+        content: '';
+        left: 0;
+        top: calc(50% - 1px);
+    }
+}
+.midrow{
+    display: flex;
+    justify-content: center;
+}
+.is-style-section__title--real{
+    color: #1A1A1A;
+    font-family: "Raleway";
+    font-size: 42px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.3em;
+    letter-spacing: 0.84px;
+    margin-bottom: 15px;
+    position: relative;
+    @include to (1111px){
+        font-size: 32px;
+    }
+    padding-top: 25px;
+        &::after{
+            width: 60px;
+            height: 2px;
+            background-color: $blue;
+            position: absolute;
+            content: '';
+            left: 0;
+            top: 0;
+        }
+}
+.section__lowtitle,
+.is-style-section__title--low{
+    color: $gold;
+    font-family: "Raleway";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.3em;
+    letter-spacing: 0.84px;
+    margin-bottom: 15px;
+    position: relative;
+    &--center{ 
+        text-align: center;
+    }
+    &--after{
+        padding-left: 55px;
+        &::after{
+            width: 45px;
+            height: 1px;
+            background-color: $gold;
+            position: absolute;
+            content: '';
+            left: 0;
+            top: calc(50% - 1px);
+        }
+    }
+    &.section__lowtitle--center,
+    &.is-style-section__title--low--center{
+        &.is-style-section__title--low--after,
+        &.section__lowtitle--after{
+            &:after{
+                width: 45px;
+                left: 0;
+            }
+        }
+    }
+}
+.separator{
+    width: 100%;
+    padding-bottom: 30px;
+    display: block;
+    @include to (600px){
+        padding-bottom: 15px;
+    }
+}
+img.alignleft{
+    float: left;
+    margin: .5em 1em .5em 0;
+}
+img.alignright{
+    float: right;
+    margin: .5em 0em .5em 1em;
+}
+.hidemobile{
+    @include to (600px){
+        display: none;
+    }
+}
+.blueafter{
+    position: relative;
+    &::after{
+        width: 100%;
+        height: 100px;
+        background-color: $navy;
+        position: absolute;
+        content: '';
+        bottom: -10px;
+        left: 0;
+        z-index: 0;
+        @include to (1020px){
+            display: none;
+        }
+    }
+    .wp-block-columns{
+        position: relative;
+        z-index: 1;
+    }
+    .wp-block-image{
+        @include to (720px){
+            display: none;
+        }
+    }
+}
+.bluebefore{
+    position: relative;
+    padding-top: 50px;
+    &::after{
+        width: 100%;
+        height: 80%;
+        background-color: $navy;
+        position: absolute;
+        content: '';
+        top: 0px;
+        left: 0;
+        z-index: 0;
+    }
+    .wp-block-columns{
+        position: relative;
+        z-index: 1;
+    }
+}
+.mobilereverse{
+    @include to (768px){
+        display: flex;
+        flex-direction: column-reverse;
+    }
+}
+.kol6{
+    @include to (980px){
+        flex-wrap: wrap !important;
+    }
+    & > .wp-block-column{
+        @include to (980px){
+            width: calc(32% - 15px);
+            flex-basis: unset !important;
+        }
+    }
+}
+
+
+
+// edycja listy gutenberga
+.wp-block-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.wp-block-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.wp-block-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 8px;
+    height: 8px;
+    background: $gold; /* złoty kolor */
+    transform: translateY(-50%);
+}
+.mobilerevenge{
+    @include to (600px){
+        flex-direction: column-reverse;
+    }
+}
