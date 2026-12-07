@@ -19,7 +19,7 @@
                 a{
                     color: #fff;
                     text-overflow: ellipsis;
-                    font-family: "Raleway";
+                    font-family: "Montserrat";
                     font-size: 20px;
                     font-style: normal;
                     font-weight: 400;
@@ -82,7 +82,7 @@
                 border-right: 0;
                 &::placeholder{
                     color: var(--szry-ciemny, #808080);
-                    font-family: "Raleway";
+                    font-family: "Montserrat";
                     font-size: 16px;
                     font-style: normal;
                     font-weight: 400;
@@ -148,7 +148,7 @@
                 width: 150px;
                 color: #555;
                 font-feature-settings: 'liga' off, 'clig' off;
-                font-family: "Raleway";
+                font-family: "Montserrat";
                 font-size: 16px;
                 font-style: normal;
                 font-weight: 400;
@@ -169,7 +169,7 @@
                 a{
                     color: #0863C6;
                     font-feature-settings: 'liga' off, 'clig' off;
-                    font-family: "Raleway";
+                    font-family: "Montserrat";
                     font-size: 16px;
                     font-style: normal;
                     font-weight: 400;
@@ -186,7 +186,7 @@
             margin-bottom: 15px;
             a{
                 color: #191919;
-                font-family: "Raleway";
+                font-family: "Montserrat";
                 font-size: 26px;
                 font-style: normal;
                 font-weight: 400;
@@ -202,7 +202,7 @@
         }
         &__desc{
             color: #191919;
-            font-family: "Raleway";
+            font-family: "Montserrat";
             font-size: 16px;
             margin-bottom: 15px;
             font-style: normal;
@@ -225,7 +225,7 @@
     .prev.btn{
         color: #fff;
         text-align: center;
-        font-family: 'Raleway';
+        font-family: 'Montserrat';
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -246,7 +246,7 @@
     .pagenr{
         color: #333;
         margin: 5px;
-        font-family: 'Raleway';
+        font-family: 'Montserrat';
         font-size: 20px;
         font-style: normal;
         font-weight: 400;
@@ -270,7 +270,7 @@
         align-items: center;
         justify-content: flex-start;
         color: $blue;
-        font-family: "Raleway";
+        font-family: "Montserrat";
         font-size: 14px;
         font-style: normal;
         font-weight: 400;

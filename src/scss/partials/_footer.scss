@@ -109,7 +109,7 @@
         }
         &--text{
             color: #fff;
-            font-family: 'Raleway';
+            font-family: 'Montserrat';
             font-size: 16px;
             font-style: normal;
             font-weight: 400;
@@ -125,7 +125,7 @@
                 background-color: #fff;
                 border: 1px solid $accent_color;
                 color: $accent_color;
-                font-family: "Raleway";
+                font-family: "Montserrat";
                 font-size: 16px;
                 font-style: normal;
                 font-weight: 400;
@@ -140,7 +140,7 @@
         }
         &--textlow{
             color: #fff;
-            font-family:' Raleway';
+            font-family:' Montserrat';
             font-size: 12px;
             font-style: normal;
             font-weight: 400;
@@ -186,7 +186,7 @@
             margin-bottom: 12px;
             a{
                 color: #fff;
-                font-family: 'Raleway';
+                font-family: 'Montserrat';
                 font-size: 20px;
                 font-style: normal;
                 font-weight: 400;
@@ -273,7 +273,7 @@
     }
     a{
         color: #fff;
-        font-family: 'Raleway';
+        font-family: 'Montserrat';
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -298,7 +298,7 @@
     &__col,
     &__copy{
         color: #fff;
-        font-family: 'Raleway' ;
+        font-family: 'Montserrat' ;
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -471,7 +471,7 @@
             label{
                 width: 100%;
                 color: #FFF;
-                font-family: Raleway;
+                font-family: Montserrat;
                 font-size: 16px;
                 font-style: normal;
                 font-weight: 400;
@@ -491,7 +491,7 @@
                     border: 1px solid #fff;
                     background-color: rgba(255,255,255,0);
                     color: #E4E1DB;
-                    font-family: Raleway;
+                    font-family: Montserrat;
                     font-size: 14px;
                     font-style: normal;
                     font-weight: 400;
@@ -501,7 +501,7 @@
                     resize: none;
                     &::placeholder{
                         color: #E4E1DB;
-                        font-family: Raleway;
+                        font-family: Montserrat;
                         font-size: 14px;
                         font-style: normal;
                         font-weight: 400;
@@ -517,7 +517,7 @@
                     margin-left: 0;
                     .wpcf7-list-item-label{
                         color: #E4E1DB;
-                        font-family: Raleway;
+                        font-family: Montserrat;
                         font-size: 12px;
                         font-style: normal;
                         font-weight: 400;
@@ -569,7 +569,7 @@
         }
         .file-upload__text{
             color: #FFF;
-            font-family: Raleway;
+            font-family: Montserrat;
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
@@ -610,14 +610,7 @@
         }
     }
 }
-.realizacje-page,
-.single-realizacje {
-    .cfo{
-        &::after{
-            background-color: $light;
-        }
-    }
-}
+
 .wpcf7-response-output{
     background-color: #fff;
 }

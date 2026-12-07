@@ -28,3 +28,21 @@ if( function_exists('acf_add_options_page')){
     //     'position' => 3.1338,
     // ]);
 }
+
+
+/**
+ * Widgety filtrów produktów.
+ */
+add_action('widgets_init', function () {
+
+    register_sidebar([
+        'name'          => 'Filtry produktów WooCommerce',
+        'id'            => 'shop-filters',
+        'description'   => 'Widgety wyświetlane na stronie sklepu i kategorii produktów.',
+        'before_widget' => '<div id="%1$s" class="shop-filters__widget %2$s">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h3 class="shop-filters__title">',
+        'after_title'   => '</h3>',
+    ]);
+
+});

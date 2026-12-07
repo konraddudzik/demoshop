@@ -6,178 +6,44 @@ import Autoplay from 'swiper/modules/autoplay.min.mjs';
 
   
 
-const swyr__slider = new Swiper(".swyr__slider", {
-    modules: [Autoplay,Navigation],
-    loop: false,
-    speed: 600,
-    slidesPerView: 1.2,
-    spaceBetween: 10,
-    autoplay: {
-        delay: 5050,
-        disableOnInteraction: false,
-    },
-    navigation: {
-        nextEl: '.swiper-button-nextwyr',
-        prevEl: '.swiper-button-prevwyr',
-    },
-    breakpoints: {
-        '720': {
-            slidesPerView: 1.8,
-        },
-        '1100': {
-            slidesPerView: 2,
-        },
-        '1400': {
-            slidesPerView: 2.3,
-        },
-    },
+document.addEventListener('DOMContentLoaded', () => {
 
-});
-const cert__slider = new Swiper(".cert__slider", {
-    modules: [Autoplay,Navigation],
-    loop: false,
-    speed: 600,
-    slidesPerView: 1,
-    spaceBetween: 10,
-    autoplay: {
-        delay: 5050,
-        disableOnInteraction: false,
-    },
-    navigation: {
-        nextEl: '.swiper-button-nextc',
-        prevEl: '.swiper-button-prevc',
-    },
-    breakpoints: {
-        '720': {
-            slidesPerView: 2,
-        },
-        '1100': {
-            slidesPerView: 3,
-        },
-        '1400': {
-            slidesPerView: 4,
-        },
-    },
+    document.querySelectorAll('.woo-products-slider').forEach((slider) => {
 
-});
-const galslider__slider = new Swiper(".galslider__slider", {
-    modules: [Autoplay,Navigation],
-    loop: false,
-    speed: 600,
-    slidesPerView: 1,
-    spaceBetween: 10,
-    autoplay: {
-        delay: 5050,
-        disableOnInteraction: false,
-    },
-    navigation: {
-        nextEl: '.swiper-button-nextgs',
-        prevEl: '.swiper-button-prevgs',
-    },
-    breakpoints: {
-        '720': {
-            slidesPerView: 2,
-        },
-        '1100': {
-            slidesPerView: 2,
-        },
-        '1400': {
-            slidesPerView: 3,
-        },
-    },
+        const swiperElement = slider.querySelector('.woo-products-slider__swiper');
 
-});
-const partnerzy__row = new Swiper(".partnerzy__row", {
-    modules: [Autoplay],
-    loop: true,
-    speed: 600,
-    slidesPerView: 1.5,
-    spaceBetween: 10,
-    autoplay: {
-        delay: 5050,
-        disableOnInteraction: false,
-    },
-    breakpoints: {
-        '600': {
-            slidesPerView: 3,
-        },
-        '1100': {
-            slidesPerView: 4,
-        },
-    },
+        if (!swiperElement) return;
 
-});
-const proces__slider = new Swiper(".proces__slider", {
-    modules: [Autoplay],
-    loop: true,
-    speed: 600,
-    slidesPerView: 1.5,
-    spaceBetween: 0,
-    autoplay: {
-        delay: 5050,
-        disableOnInteraction: false,
-    },
-    breakpoints: {
-        '780': {
-            slidesPerView: 3,
-        },
-        '1100': {
-            slidesPerView: 4,
-        },
-    },
+        const columns = parseInt(swiperElement.dataset.columns) || 4;
+        const tablet = parseInt(swiperElement.dataset.tablet) || 3;
+        const mobile = parseInt(swiperElement.dataset.mobile) || 2;
 
-});
-let zaufaliSwiper = null;
+        new Swiper(swiperElement, {
+            modules: [Navigation],
 
-function initZaufaliSwiper() {
+            slidesPerView: mobile,
+            spaceBetween: 12,
 
-    if (window.innerWidth <= 920) {
+            navigation: {
+                prevEl: slider.querySelector('.woo-products-slider__prev'),
+                nextEl: slider.querySelector('.woo-products-slider__next'),
+            },
 
-        if (!zaufaliSwiper) {
-            zaufaliSwiper = new Swiper(".zaufali__row", {
-                modules: [Autoplay],
-                loop: true,
-                speed: 600,
-                slidesPerView: 1.5,
-                spaceBetween: 10,
-                autoplay: {
-                    delay: 5050,
-                    disableOnInteraction: false,
+            breakpoints: {
+                768: {
+                    slidesPerView: tablet,
+                    spaceBetween: 15,
                 },
-                breakpoints: { '600': { slidesPerView: 3, }, '1100': { slidesPerView: 5, }, },
-            });
-        }
+                1025: {
+                    slidesPerView: columns,
+                    spaceBetween: 20,
+                },
+            },
 
-    } else {
+            watchOverflow: true,
+            speed: 500,
+        });
 
-        if (zaufaliSwiper) {
-            zaufaliSwiper.destroy(true, true);
-            zaufaliSwiper = null;
-        }
-    }
-}
-
-initZaufaliSwiper();
-window.addEventListener('resize', initZaufaliSwiper);
-
-
-const przedpo__slider = new Swiper(".przedpo__slider", {
-    modules: [Autoplay,Navigation],
-    loop: true,
-    speed: 600,
-    slidesPerView: 1,
-     allowTouchMove: false, 
-    spaceBetween: 0,
-    navigation: {
-        nextEl: '.pp-button-prev',
-        prevEl: '.pp-button-next',
-    },
-    autoplay: {
-        delay: 500050,
-        disableOnInteraction: false,
-    },
+    });
 
 });
-
-
-

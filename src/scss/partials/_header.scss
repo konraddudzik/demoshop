@@ -4,7 +4,7 @@
         display: flex;
         justify-content: center;
         + * {
-            padding-top: 80px;
+            padding-top: 112px;
             @include to(980px) {
                 padding-top: 90px;
             }
@@ -147,7 +147,7 @@
         &--content{
             &text{
                 color: #262626;
-                font-family: Raleway;
+                font-family: Montserrat;
                 font-size: 12px;
                 font-style: normal;
                 font-weight: 400;
@@ -159,7 +159,7 @@
         }
         &--a{
             color: #fff;
-            font-family: Raleway;
+            font-family: Montserrat;
             font-size: 22px;
             font-style: normal;
             font-weight: 400;
@@ -293,7 +293,7 @@
                     display: none;
                 }
                 a{
-                    font-family: 'Raleway';
+                    font-family: 'Montserrat';
                     font-style: normal;
                     font-weight: 500;
                     font-size: 16px;
@@ -406,7 +406,7 @@
                 display: block;
                 padding: 10px 25px;
                 color: #FFF;
-                font-family: "Raleway";
+                font-family: "Montserrat";
                 font-size: 16px;
                 font-style: normal;
                 font-weight: 400;
@@ -508,7 +508,7 @@
                         padding: 12px 10px;
                         color: #fff;
                         width: 100%;
-                        font-family: 'Raleway';
+                        font-family: 'Montserrat';
                         font-style: normal;
                         font-weight: 500;
                         font-size: 24px;
@@ -762,7 +762,7 @@
         }
         &__title1,
         &__title2{
-            font-family: 'Raleway';
+            font-family: 'Montserrat';
             font-style: normal;
             font-weight: 500;
             line-height: 1.2em;
@@ -789,7 +789,7 @@
         }
         &__desc1,
         &__desc2{
-            font-family: 'Raleway';
+            font-family: 'Montserrat';
             font-style: normal;
             font-weight: 500;
             line-height: 1.3em;
@@ -1556,7 +1556,7 @@ font {
             margin-left: 20px;
             font-size: 14px;
             color: #fff;
-            font-family: Raleway ;
+            font-family: Montserrat ;
             transition-duration: 0.2s;
             @include to (720px){
                 font-size: 0;

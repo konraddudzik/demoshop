@@ -1,0 +1,10 @@
+
+{% extends 'base.twig' %}
+
+{% block content %}
+
+    <div class="woocommerce-account-page">
+        {{ function('do_shortcode', '[woocommerce_my_account]')|raw }}
+    </div>
+
+{% endblock %}

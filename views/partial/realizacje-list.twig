@@ -1,9 +1,0 @@
-<div id="realizacje-list" class="realarch__blog">
-    {% if posts|length %}
-        {% for post in posts %}
-            {% include ['tease-'~post.post_type~'.twig', 'tease.twig'] %}
-        {% endfor %}
-    {% else %}
-        <p class="no-results">Brak realizacji spełniających kryteria filtrowania.</p>
-    {% endif %}
-</div>

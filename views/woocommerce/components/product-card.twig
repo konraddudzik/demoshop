@@ -1,0 +1,127 @@
+
+{% set product = item.product %}
+{% set post = item.post %}
+
+<article class="product-card">
+
+    <a class="product-card__image" href="{{ post.link }}">
+
+        {# {% if product.is_on_sale() %}
+            <span class="product-card__badge">
+                Promocja
+            </span>
+        {% endif %} #}
+        {% if not product.is_in_stock() %}
+            <span class="product-card__badge product-card__badge--unavailable {% if product.is_on_sale() %}product-card__badge--below{% endif %}">
+                Brak
+            </span>
+        {% endif %}
+        {% if product.is_on_sale() %}
+            {% set regular_price = product.get_regular_price() %}
+            {% set sale_price = product.get_sale_price() %}
+
+            {% if regular_price > 0 and sale_price > 0 %}
+                {% set discount = ((regular_price - sale_price) / regular_price * 100)|round(0, 'floor') %}
+
+                <span class="product-card__badge">
+                    -{{ discount }}%
+                </span>
+            {% else %}
+                <span class="product-card__badge">
+                    Promocja
+                </span>
+            {% endif %}
+        {% endif %}
+
+        <span class="product-card__main-image">
+            {{ product.get_image('woocommerce_thumbnail')|raw }}
+        </span>
+
+        {% set gallery_image = get_product_gallery_image(product.get_id()) %}
+
+        {% if gallery_image %}
+            <span class="product-card__hover-image">
+                {{ gallery_image|raw }}
+            </span>
+        {% endif %}
+
+    </a>
+
+    <div class="product-card__content">
+
+        <h2 class="product-card__title">
+            <a href="{{ post.link }}">
+                {{ product.get_name() }}
+            </a>
+        </h2>
+
+        {% if product.get_sku() %}
+            <div class="product-card__sku">
+                SKU: {{ product.get_sku() }}
+            </div>
+        {% endif %}
+
+        <div class="product-card__price">
+            {% if product.is_type('variable') %}
+                {% set min_price = product.get_variation_price('min', true) %}
+
+                <span class="price">
+                    od {{ min_price|number_format(2, ',', ' ') }} zł
+                </span>
+            {% else %}
+                {{ product.get_price_html()|raw }}
+            {% endif %}
+        </div>
+
+        <div class="product-card__actions {% if not item.quantity_html %}product-card__actions--full{% endif %}">
+
+            {% if item.quantity_html %}
+                <div class="product-card__quantity">
+                    <button type="button" class="quantity-minus" aria-label="Zmniejsz ilość">−</button>
+                    {{ item.quantity_html|raw }}
+                    <button type="button" class="quantity-plus" aria-label="Zwiększ ilość">+</button>
+                </div>
+            {% endif %}
+
+            {% if product.is_purchasable() and product.is_in_stock() %}
+
+                <a href="{{ product.add_to_cart_url() }}"
+                class="product-card__button {% if product.is_type('simple') %}add_to_cart_button ajax_add_to_cart{% endif %}"
+                data-quantity="1"
+                data-product_id="{{ product.get_id() }}"
+                data-product_sku="{{ product.get_sku() }}"
+                rel="nofollow">
+                    <svg
+                        class="product-card__cart-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#ffffff"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+
+                    <span>{{ product.add_to_cart_text() }}</span>
+                </a>
+
+            {% else %}
+
+                <a href="{{ post.link }}" class="product-card__unavailable">
+                    Zobacz produkt
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</article>

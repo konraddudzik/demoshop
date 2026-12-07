@@ -1,0 +1,74 @@
+
+{% extends 'base.twig' %}
+
+{% block content %}
+
+    {% do action('woocommerce_before_main_content') %}
+
+    <main class="shop">
+
+        <header class="shop__header">
+
+            <h1 class="shop__title">{{ title }}</h1>
+
+            {% if description %}
+                <div class="shop__description">
+                    {{ description|raw }}
+                </div>
+            {% endif %}
+
+        </header>
+
+        <div class="shop__catalog shop__catalog--{{ filters_layout|default('sidebar') }}">
+
+            {% if filters_widgets %}
+
+                <button
+                    type="button"
+                    class="shop__filters-toggle"
+                    aria-expanded="false"
+                    aria-controls="shop-filters"
+                >
+                    <span>Filtry produktów</span>
+                    <span class="shop__filters-toggle-icon">+</span>
+                </button>
+
+                <aside class="shop__filters" id="shop-filters">
+                    {{ filters_widgets|raw }}
+                </aside>
+
+            {% endif %}
+
+            <div class="shop__results">
+
+                {% if products %}
+
+                    {% do action('woocommerce_before_shop_loop') %}
+
+                    <div class="products-grid">
+
+                        {% for item in products %}
+                            {% include 'woocommerce/components/product-card.twig' %}
+                        {% endfor %}
+
+                    </div>
+
+                    {% do action('woocommerce_after_shop_loop') %}
+
+                {% else %}
+
+                    <div class="shop__empty">
+                        Nie znaleziono produktów.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+    {% do action('woocommerce_after_main_content') %}
+
+{% endblock %}

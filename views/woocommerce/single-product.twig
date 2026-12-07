@@ -1,0 +1,32 @@
+
+{% extends 'base.twig' %}
+
+{% block content %}
+
+    {% do action('woocommerce_before_main_content') %}
+
+    <div class="single-product">
+
+        {% do action('woocommerce_before_single_product') %}
+
+        <div class="single-product__layout">
+
+            <div class="single-product__gallery">
+                {% do action('woocommerce_before_single_product_summary') %}
+            </div>
+
+            <div class="single-product__summary">
+                {% do action('woocommerce_single_product_summary') %}
+            </div>
+
+        </div>
+
+        {% do action('woocommerce_after_single_product_summary') %}
+
+        {% do action('woocommerce_after_single_product') %}
+
+    </div>
+
+    {% do action('woocommerce_after_main_content') %}
+
+{% endblock %}

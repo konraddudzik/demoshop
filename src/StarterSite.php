@@ -1,6 +1,7 @@
 <?php
 
 use Timber\Site;
+use Timber\Timber;
 
 /**
  * Class StarterSite
@@ -9,8 +10,6 @@ class StarterSite extends Site {
 	public function __construct() {
 		$this->require_libs();
 		add_action( 'after_setup_theme', array( $this, 'theme_supports' ) );
-		add_action( 'init', array( $this, 'register_post_types' ) );
-		add_action( 'init', array( $this, 'register_taxonomies' ) );
 
 		add_filter( 'timber/context', array( $this, 'add_to_context' ) );
 		add_filter( 'timber/twig', array( $this, 'add_to_twig' ) );
@@ -20,19 +19,6 @@ class StarterSite extends Site {
 		parent::__construct();
 	}
 
-	/**
-	 * This is where you can register custom post types.
-	 */
-	public function register_post_types() {
-
-	}
-
-	/**
-	 * This is where you can register custom taxonomies.
-	 */
-	public function register_taxonomies() {
-
-	}
 
 	/**
 	 * This is where you add some context
@@ -40,8 +26,10 @@ class StarterSite extends Site {
 	 * @param string $context context['this'] Being the Twig's {{ this }}.
 	 */
 	public function add_to_context( $context ) {
-		$context['options'] = get_fields('options');
-        $context['szablon'] = get_fields('options')['theme'];
+		$options = function_exists('get_fields') ? get_fields('options') : [];
+
+		$context['options'] = $options ?: [];
+		$context['szablon'] = $context['options']['theme'] ?? [];
 		$context['menus'] = [
             'menu_header' => Timber::get_menu('menu_header'),
         ];
@@ -56,31 +44,6 @@ class StarterSite extends Site {
 			$paged = 1;
 		}
 		$context['posts'] = Timber::get_posts(array('post_type' => 'post', 'posts_per_page' => '6', 'paged' => $paged ));
-		
-		
-
-		// to hero
-		 // Typ nieruchomości
-			$context['typ_nieruchomosci'] = get_terms([
-				'taxonomy' => 'typ-nieruchomosci',
-				'hide_empty' => false,
-			]);
-			$context['typ_wnetrza'] = get_terms([
-				'taxonomy' => 'typ-wnetrza',
-				'hide_empty' => false,
-			]);
-			$context['styl'] = get_terms([
-				'taxonomy' => 'styl',
-				'hide_empty' => false,
-			]);
-			$context['lokalizacja'] = get_terms([
-				'taxonomy' => 'lokalizacja',
-				'hide_empty' => false,
-			]);
-
-
-		$context['foo']   = 'bar';
-		$context['stuff'] = 'I am a value set in your functions.php file';
 		$context['notes'] = 'These values are available everytime you call Timber::context();';
 		$context['menu']  = Timber::get_menu();
 		$context['site']  = $this;
@@ -91,7 +54,7 @@ class StarterSite extends Site {
 	public function theme_supports() {
 		// Add default posts and comments RSS feed links to head.
 		add_theme_support( 'automatic-feed-links' );
-
+		
 		/*
 		 * Let WordPress manage the document title.
 		 * By adding theme support, we declare that this theme does not use a
@@ -140,6 +103,8 @@ class StarterSite extends Site {
 		);
 
 		add_theme_support( 'menus' );
+		//Woocommerce
+		add_theme_support('woocommerce');
 	}
 
 	/**
@@ -173,9 +138,10 @@ class StarterSite extends Site {
         require_once 'libs/menus.php';
         require_once 'libs/extends.php';
         require_once 'libs/cpt.php';
-        // require_once 'libs/domy.php';
         require_once 'libs/gutenberg.php';
         require_once 'libs/render_blocks_acf.php';
+        require_once 'libs/woocommerce.php';
+		require_once 'libs/woocommerce/acf-products-slider.php';
     }
 
 	public function enqueue_scripts() {

@@ -1,0 +1,69 @@
+{% set products = get_woo_products(fields) %}
+{% if products %}
+
+    <section class="woo-products-slider" id="woo-products-slider-{{ block.id|default('default') }}">
+
+        {% if fields.title or fields.show_arrows %}
+
+            <div class="woo-products-slider__header">
+
+                {% if fields.title %}
+                    <h2 class="woo-products-slider__title">
+                        {{ fields.title }}
+                    </h2>
+                {% endif %}
+
+                {% if fields.show_arrows %}
+                    <div class="woo-products-slider__navigation">
+
+                        <button
+                            type="button"
+                            class="woo-products-slider__prev"
+                            aria-label="Poprzednie produkty"
+                        >
+                            <span>←</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="woo-products-slider__next"
+                            aria-label="Następne produkty"
+                        >
+                            <span>→</span>
+                        </button>
+
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        <div
+            class="swiper woo-products-slider__swiper"
+            data-columns="{{ fields.columns }}"
+            data-tablet="{{ fields.tablet }}"
+            data-mobile="{{ fields.mobile }}"
+        >
+
+            <div class="swiper-wrapper">
+
+                {% for item in products %}
+
+                    <div class="swiper-slide">
+
+                        {% include 'woocommerce/components/product-card.twig' with {
+                            item: item
+                        } %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endif %}

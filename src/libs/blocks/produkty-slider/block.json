@@ -1,0 +1,17 @@
+{
+    "name": "acf/produkty-slider",
+    "title": "Slider produktów WooCommerce",
+    "description": "Slider produktów pobieranych z WooCommerce.",
+    "category": "formatting",
+    "icon": "products",
+    "keywords": [
+        "produkty",
+        "woocommerce",
+        "slider",
+        "promocje"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

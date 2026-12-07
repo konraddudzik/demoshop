@@ -1,0 +1,36 @@
+<section class="woo-products-slider" id="{{ slider_id }}">
+
+    {% if title %}
+        <div class="woo-products-slider__header">
+            <h2 class="woo-products-slider__title">{{ title }}</h2>
+
+            <div class="woo-products-slider__navigation">
+                <button type="button" class="woo-products-slider__prev" aria-label="Poprzednie produkty">
+                    <span>←</span>
+                </button>
+
+                <button type="button" class="woo-products-slider__next" aria-label="Następne produkty">
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    {% endif %}
+
+    <div
+        class="swiper woo-products-slider__swiper"
+        data-columns="{{ columns }}"
+        data-tablet="{{ tablet }}"
+        data-mobile="{{ mobile }}"
+    >
+        <div class="swiper-wrapper">
+
+            {% for item in products %}
+                <div class="swiper-slide">
+                    {% include 'woocommerce/components/product-card.twig' with { item: item } %}
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</section>

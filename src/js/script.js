@@ -2,37 +2,38 @@ import "core-js/stable";
 import "regenerator-runtime/runtime";
 import $ from 'jquery';
 import Header from './libs/header';
-import AOS from 'aos';
-import "aos/dist/aos.js";
+// import AOS from 'aos';
+// import "aos/dist/aos.js";
 
 import Swiper from 'swiper';
 import lightbox from 'lightbox2';
 // import './libs/before-after';
+import './libs/shop';
 import './libs/slider';
 import './libs/other';
 import './libs/menumobile';
-// import './libs/real'; 
-import './libs/counts';
-import './libs/gotosearch';
-import './libs/przedpo';
-import './libs/ins';
-document.addEventListener('DOMContentLoaded', function() {
-    // Znajdź wszystkie elementy z klasą zaczynającą się od "aos-"
-    document.querySelectorAll('[class*="aos-"]').forEach(function(el) {
-        el.classList.forEach(function(c) {
-            if (c.startsWith('aos-')) {
-                el.setAttribute('data-aos', c.replace('aos-', ''));
-            }
-        });
-    });
 
-    // Inicjalizacja AOS z wolniejszymi animacjami
-    AOS.init({
-        duration: 1500, // czas trwania animacji w ms (domyślnie 400)
-        easing: 'ease-in-out', // opcjonalnie, łagodne przyspieszanie/zwalnianie
-        once: true, // animacja wykona się tylko raz
-    });
-});
+// import './libs/counts';
+
+// import './libs/przedpo';
+import './libs/ins';
+// document.addEventListener('DOMContentLoaded', function() {
+//     // Znajdź wszystkie elementy z klasą zaczynającą się od "aos-"
+//     document.querySelectorAll('[class*="aos-"]').forEach(function(el) {
+//         el.classList.forEach(function(c) {
+//             if (c.startsWith('aos-')) {
+//                 el.setAttribute('data-aos', c.replace('aos-', ''));
+//             }
+//         });
+//     });
+
+//     // Inicjalizacja AOS z wolniejszymi animacjami
+//     AOS.init({
+//         duration: 1500, // czas trwania animacji w ms (domyślnie 400)
+//         easing: 'ease-in-out', // opcjonalnie, łagodne przyspieszanie/zwalnianie
+//         once: true, // animacja wykona się tylko raz
+//     });
+// });
 
 // Your scripts here
 $('#header .header').each((i, e) => {

@@ -1,0 +1,10 @@
+
+{% extends 'base.twig' %}
+
+{% block content %}
+
+    <div class="woocommerce-cart-page">
+        {{ function('do_shortcode', '[woocommerce_cart]')|raw }}
+    </div>
+
+{% endblock %}
