@@ -1,85 +1,176 @@
-<header id="header" class="wrapperx">
-    <div class="header__top">
-        <div class="wrapper">
-            <div class="header__top--ins header__top--ins1">
-            {% if szablon.telefon %}
-                <a href="tel:{{szablon.telefon}}" class="header__top--link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M7.22471 9.75203C7.87302 11.0774 8.9474 12.1469 10.2758 12.7892C10.3729 12.8353 10.4804 12.8552 10.5877 12.8471C10.6949 12.839 10.7982 12.8031 10.8874 12.7429L12.8433 11.4387C12.9298 11.381 13.0293 11.3458 13.1328 11.3363C13.2364 11.3268 13.3407 11.3433 13.4362 11.3842L17.0954 12.9524C17.2197 13.0052 17.3234 13.097 17.3911 13.2139C17.4587 13.3308 17.4865 13.4665 17.4702 13.6006C17.3546 14.5056 16.913 15.3374 16.2282 15.9403C15.5434 16.5432 14.6624 16.8758 13.75 16.8758C10.9321 16.8758 8.22957 15.7564 6.23699 13.7638C4.24442 11.7713 3.125 9.06876 3.125 6.25083C3.12505 5.33847 3.45765 4.4574 4.06053 3.77261C4.66341 3.08782 5.49523 2.64625 6.40023 2.5306C6.53431 2.51437 6.67002 2.54216 6.78693 2.60977C6.90384 2.67738 6.99561 2.78116 7.04841 2.90546L8.61798 6.56779C8.65858 6.66252 8.67512 6.76582 8.66614 6.86849C8.65715 6.97116 8.62291 7.07002 8.56648 7.15625L7.26676 9.14217C7.2076 9.2315 7.17263 9.33466 7.16526 9.44155C7.15789 9.54844 7.17838 9.65542 7.22471 9.75203V9.75203Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    {{szablon.telefon}}
-                </a>
-            {% endif %}
-            {% if szablon.mail %}
-                <a href="mailto:{{szablon.mail}}" class="header__top--link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M2.5 4.375H17.5V15C17.5 15.1658 17.4342 15.3247 17.3169 15.4419C17.1997 15.5592 17.0408 15.625 16.875 15.625H3.125C2.95924 15.625 2.80027 15.5592 2.68306 15.4419C2.56585 15.3247 2.5 15.1658 2.5 15V4.375Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M17.5 4.375L10 11.25L2.5 4.375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    {{szablon.mail}}
-                </a>
-            {% endif %}
-            </div>
-            <div class="header__top--ins header__top--ins2">
-            {% if szablon.telefon2 %}
-                <a href="tel:{{szablon.telefon2}}" class="header__top--link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M7.22471 9.75203C7.87302 11.0774 8.9474 12.1469 10.2758 12.7892C10.3729 12.8353 10.4804 12.8552 10.5877 12.8471C10.6949 12.839 10.7982 12.8031 10.8874 12.7429L12.8433 11.4387C12.9298 11.381 13.0293 11.3458 13.1328 11.3363C13.2364 11.3268 13.3407 11.3433 13.4362 11.3842L17.0954 12.9524C17.2197 13.0052 17.3234 13.097 17.3911 13.2139C17.4587 13.3308 17.4865 13.4665 17.4702 13.6006C17.3546 14.5056 16.913 15.3374 16.2282 15.9403C15.5434 16.5432 14.6624 16.8758 13.75 16.8758C10.9321 16.8758 8.22957 15.7564 6.23699 13.7638C4.24442 11.7713 3.125 9.06876 3.125 6.25083C3.12505 5.33847 3.45765 4.4574 4.06053 3.77261C4.66341 3.08782 5.49523 2.64625 6.40023 2.5306C6.53431 2.51437 6.67002 2.54216 6.78693 2.60977C6.90384 2.67738 6.99561 2.78116 7.04841 2.90546L8.61798 6.56779C8.65858 6.66252 8.67512 6.76582 8.66614 6.86849C8.65715 6.97116 8.62291 7.07002 8.56648 7.15625L7.26676 9.14217C7.2076 9.2315 7.17263 9.33466 7.16526 9.44155C7.15789 9.54844 7.17838 9.65542 7.22471 9.75203V9.75203Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    {{szablon.telefon2}}
-                </a>
-            {% endif %}
-            {% if szablon.mail2 %}
-                <a href="mailto:{{szablon.mail2}}" class="header__top--link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M2.5 4.375H17.5V15C17.5 15.1658 17.4342 15.3247 17.3169 15.4419C17.1997 15.5592 17.0408 15.625 16.875 15.625H3.125C2.95924 15.625 2.80027 15.5592 2.68306 15.4419C2.56585 15.3247 2.5 15.1658 2.5 15V4.375Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M17.5 4.375L10 11.25L2.5 4.375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    {{szablon.mail2}}
-                </a>
-            {% endif %}
-            </div>
-        </div>
-    </div>
+<header id="header">
+    {% if function('function_exists', 'dt_promo_bar') %}{{ function('dt_promo_bar')|raw }}{% endif %}
     <div class="header">
-        <div class="header__wrapper wrapper content-wrapper">
-            <div class="header__left">
-                <div class="header__logo" role="banner">
-                    <a class="header__logo__link" href="{{ site.url }}" rel="home">
-                        <img src="{{ Image(szablon.logo).src }}" alt="{{ site.name }}">
-                    </a>
-                </div>
-                <div class="header__left--box">
-                    <div class="header__menu-wrapper">
-                        {% include 'menu.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+        <div class="header__wrapper header__main">
+            <div class="header__top">
+                <div class="wrapper content-wrapper">
+                    <div class="header__top--socials">
+                        {% if szablon.facebook %}
+                            <a href="{{szablon.facebook}}" target="_blank" class="header__top--social">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M11.6663 11.2501H13.7496L14.583 7.91681H11.6663V6.25015C11.6663 5.39181 11.6663 4.58348 13.333 4.58348H14.583V1.78348C14.3113 1.74765 13.2855 1.66681 12.2021 1.66681C9.93963 1.66681 8.33296 3.04765 8.33296 5.58348V7.91681H5.83296V11.2501H8.33296V18.3335H11.6663V11.2501Z" fill="white"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                        {% if szablon.socialx %}
+                            <a href="{{szablon.socialx}}" target="_blank" class="header__top--social">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M11.5063 8.72431L17.3997 1.66681H16.003L10.8847 7.79431L6.79801 1.66681H2.08301L8.26467 10.9335L2.08301 18.3335H3.47967L8.88467 11.8626L13.2013 18.3335H17.9163L11.5063 8.72431ZM9.59301 11.0143L8.96634 10.0918L3.98301 2.75014H6.12884L10.1505 8.67514L10.7763 9.59764L16.0038 17.2993H13.8588L9.59301 11.0143Z" fill="white"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                        {% if szablon.instagram %}
+                            <a href="{{szablon.instagram}}" target="_blank" class="header__top--social">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <g clip-path="url(#clip0_426_1088)">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M5.83296 2.5003C3.99201 2.5003 2.49963 3.99268 2.49963 5.83363V14.167C2.49963 16.0079 3.99201 17.5003 5.83296 17.5003H14.1663C16.0072 17.5003 17.4996 16.0079 17.4996 14.167V5.83363C17.4996 3.99268 16.0072 2.5003 14.1663 2.5003H5.83296ZM0.832962 5.83363C0.832962 3.07221 3.07154 0.83363 5.83296 0.83363H14.1663C16.9277 0.83363 19.1663 3.07221 19.1663 5.83363V14.167C19.1663 16.9284 16.9277 19.167 14.1663 19.167H5.83296C3.07154 19.167 0.832962 16.9284 0.832962 14.167V5.83363Z" fill="white"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M13.7487 5.41696C13.7487 4.95673 14.1218 4.58363 14.5821 4.58363H14.5904C15.0506 4.58363 15.4237 4.95673 15.4237 5.41696C15.4237 5.8772 15.0506 6.2503 14.5904 6.2503H14.5821C14.1218 6.2503 13.7487 5.8772 13.7487 5.41696ZM10.4015 7.49128C9.88134 7.41415 9.35011 7.503 8.88336 7.74518C8.41661 7.98737 8.03812 8.37057 7.8017 8.84027C7.56529 9.30997 7.483 9.84225 7.56654 10.3614C7.65008 10.8806 7.8952 11.3602 8.26702 11.732C8.63885 12.1038 9.11845 12.3489 9.63761 12.4325C10.1568 12.516 10.6891 12.4337 11.1588 12.1973C11.6285 11.9609 12.0117 11.5824 12.2538 11.1157C12.496 10.6489 12.5849 10.1177 12.5077 9.59753C12.4291 9.06696 12.1818 8.57575 11.8026 8.19647C11.4233 7.8172 10.9321 7.56996 10.4015 7.49128ZM8.11575 6.26581C8.89366 5.86217 9.77905 5.71409 10.646 5.84264C11.5303 5.97377 12.3489 6.38583 12.9811 7.01796C13.6132 7.65009 14.0253 8.46877 14.1564 9.35306C14.2849 10.22 14.1369 11.1054 13.7332 11.8833C13.3296 12.6612 12.6909 13.292 11.9081 13.6861C11.1252 14.0801 10.2381 14.2172 9.37283 14.078C8.50756 13.9388 7.70822 13.5302 7.08851 12.9105C6.4688 12.2908 6.06028 11.4915 5.92104 10.6262C5.78181 9.76093 5.91896 8.87378 6.31298 8.09095C6.707 7.30812 7.33783 6.66946 8.11575 6.26581Z" fill="white"/>
+                                </g>
+                                <defs>
+                                <clipPath id="clip0_426_1088">
+                                <rect width="20" height="20" fill="white"/>
+                                </clipPath>
+                                </defs>
+                                </svg>
+                            </a>
+                        {% endif %}
+                        {% if szablon.linkedin %}
+                            <a href="{{szablon.linkedin}}" target="_blank" class="header__top--social">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5.78351 4.16661C5.78329 4.60864 5.60749 5.03248 5.29477 5.34488C4.98205 5.65728 4.55804 5.83267 4.11601 5.83245C3.67399 5.83222 3.25015 5.65642 2.93775 5.3437C2.62534 5.03098 2.44996 4.60697 2.45018 4.16495C2.4504 3.72292 2.62621 3.29908 2.93892 2.98668C3.25164 2.67427 3.67565 2.49889 4.11768 2.49911C4.55971 2.49933 4.98354 2.67514 5.29595 2.98786C5.60835 3.30057 5.78373 3.72458 5.78351 4.16661ZM5.83351 7.06661H2.50018V17.4999H5.83351V7.06661ZM11.1002 7.06661H7.78351V17.4999H11.0668V12.0249C11.0668 8.97495 15.0418 8.69161 15.0418 12.0249V17.4999H18.3335V10.8916C18.3335 5.74995 12.4502 5.94161 11.0668 8.46661L11.1002 7.06661Z" fill="white"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                        {% if szablon.youtube %}
+                            <a href="{{szablon.youtube}}" target="_blank" class="header__top--social">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M18.9789 5.31353C18.7628 4.51027 18.1295 3.87707 17.3264 3.66078C15.8591 3.25932 9.99001 3.25932 9.99001 3.25932C9.99001 3.25932 4.12113 3.25932 2.65388 3.64555C1.86619 3.86162 1.21742 4.51038 1.00136 5.31353C0.615234 6.78066 0.615234 9.8233 0.615234 9.8233C0.615234 9.8233 0.615234 12.8813 1.00136 14.3331C1.21765 15.1362 1.85074 15.7694 2.654 15.9857C4.13658 16.3873 9.99023 16.3873 9.99023 16.3873C9.99023 16.3873 15.8591 16.3873 17.3264 16.0011C18.1296 15.7849 18.7628 15.1517 18.9791 14.3485C19.3651 12.8813 19.3651 9.83875 19.3651 9.83875C19.3651 9.83875 19.3806 6.78066 18.9789 5.31353ZM8.12141 12.6342V7.01241L13.0019 9.8233L8.12141 12.6342Z" fill="white"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div class="header__top--contact">
+                        {% if szablon.mail %}
+                            <a class="header__top--mail" href="mailto:{{szablon.mail}}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <rect x="5.33331" y="8" width="21.3333" height="16" rx="2" stroke="#F4F5F9" stroke-width="1.5"/>
+                                <path d="M5.33331 12L15.1056 16.8861C15.6686 17.1676 16.3314 17.1676 16.8944 16.8861L26.6666 12" stroke="#F4F5F9" stroke-width="1.5"/>
+                                </svg>
+                                {{szablon.mail}}
+                            </a>
+                        {% endif %}
+                        {% if szablon.telefon %}
+                            <a class="header__top--tel" href="tel:{{szablon.telefon}}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                                <path d="M6.67962 3.98705L6.95956 3.70711C7.35008 3.31658 7.98325 3.31658 8.37377 3.70711L11.6262 6.95956C12.0168 7.35008 12.0168 7.98325 11.6262 8.37377L10.317 9.68296C10.1277 9.87229 10.0808 10.1615 10.2005 10.401C11.5849 13.1699 13.8301 15.4151 16.599 16.7995C16.8385 16.9192 17.1277 16.8723 17.317 16.683L18.6262 15.3738C19.0168 14.9832 19.6499 14.9832 20.0404 15.3738L23.2929 18.6262C23.6834 19.0168 23.6834 19.6499 23.2929 20.0404L23.013 20.3204C20.9016 22.4317 17.559 22.6693 15.1703 20.8777L12.6286 18.9714C10.885 17.6638 9.33622 16.115 8.02857 14.3714L6.12226 11.8297C4.33072 9.44096 4.56827 6.0984 6.67962 3.98705Z" stroke="white" stroke-width="1.5"/>
+                                </svg>
+                                {{szablon.telefon}}
+                            </a>
+                        {% endif %}
                     </div>
                 </div>
             </div>
-            
-            <div class="header__mobile">
-                <div class="header__hamburger">
-                    <svg class="ham hamRotate ham8" viewBox="0 0 100 100" width="55">
-                        <path class="line top" d="m 30,33 h 40 c 3.722839,0 7.5,3.126468 7.5,8.578427 0,5.451959 -2.727029,8.421573 -7.5,8.421573 h -20" />
-                        <path class="line middle" d="m 30,50 h 40" />
-                        <path class="line bottom" d="m 70,67 h -40 c 0,0 -7.5,-0.802118 -7.5,-8.365747 0,-7.563629 7.5,-8.634253 7.5,-8.634253 h 20" />
-                    </svg>
+            <div class="wrapper content-wrapper">
+                <div class="header__mainbox">
+                    <div class="header__hamburger">
+                        <svg class="ham hamRotate ham8" viewBox="0 0 100 100" width="50">
+                            <path class="line top" d="m 30,33 h 40 c 3.722839,0 7.5,3.126468 7.5,8.578427 0,5.451959 -2.727029,8.421573 -7.5,8.421573 h -20" />
+                            <path class="line middle" d="m 30,50 h 40" />
+                            <path class="line bottom" d="m 70,67 h -40 c 0,0 -7.5,-0.802118 -7.5,-8.365747 0,-7.563629 7.5,-8.634253 7.5,-8.634253 h 20" />
+                        </svg>
+                    </div>
+                    <div class="header__logowrap">
+                        <div class="header__logo" role="banner">
+                            <a class="header__logo__link" href="{{ site.url }}" rel="home">
+                                {% if (post.title=="Strona główna") %}
+                                    <img src="{{ Image(szablon.logo).src }}" alt="demoshop">
+                                {% else %}
+                                    <img src="{{ Image(szablon.logo).src }}" alt="{{ post.title }}">
+                                {% endif %}
+                            </a>            
+                        </div>
+                    </div>
+                    <div class="header__searchbox">
+                        {% include "views/partial/searchform.twig" %}
+                    </div>
+                    <div class="header__icons">
+                        <div class="header__icons--icon header__icons--myaccount">
+                            <a href="/moje-konto/">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M26.3033 27.2628C25.6955 25.5617 24.3564 24.0586 22.4935 22.9865C20.6306 21.9144 18.3481 21.3333 16 21.3333C13.6519 21.3333 11.3695 21.9144 9.50659 22.9865C7.64372 24.0586 6.30457 25.5617 5.69683 27.2628" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="16" cy="10.6667" r="5.33333" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="header__icons--icon header__icons--wishlist">
+                            <a href="/porownaj/">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M13.5251 8.83677C14.5739 6.2221 15.0983 4.91477 16 4.91477C16.9018 4.91477 17.4262 6.22211 18.475 8.83677L18.5239 8.95853C19.1164 10.4357 19.4126 11.1743 20.0164 11.6232C20.6202 12.0721 21.4129 12.1431 22.9981 12.2851L23.2847 12.3107C25.8791 12.5431 27.1763 12.6592 27.4539 13.4846C27.7314 14.3099 26.7681 15.1863 24.8413 16.9392L24.1983 17.5243C23.223 18.4116 22.7353 18.8553 22.508 19.4368C22.4656 19.5453 22.4303 19.6564 22.4025 19.7695C22.2531 20.3757 22.3959 21.0194 22.6815 22.3066L22.7704 22.7073C23.2953 25.0731 23.5577 26.256 23.0995 26.7662C22.9283 26.9569 22.7057 27.0942 22.4585 27.1616C21.7969 27.3421 20.8576 26.5768 18.979 25.046C17.7454 24.0408 17.1286 23.5382 16.4205 23.4251C16.142 23.3807 15.8581 23.3807 15.5796 23.4251C14.8714 23.5382 14.2547 24.0408 13.0211 25.046C11.1425 26.5768 10.2032 27.3421 9.5416 27.1616C9.29437 27.0942 9.07183 26.9569 8.90059 26.7662C8.44236 26.256 8.7048 25.0731 9.2297 22.7073L9.31861 22.3066C9.60422 21.0194 9.74702 20.3757 9.59762 19.7695C9.56975 19.6564 9.5345 19.5453 9.4921 19.4368C9.2648 18.8553 8.77713 18.4116 7.80179 17.5243L7.15874 16.9392C5.23202 15.1863 4.26866 14.3099 4.54623 13.4846C4.8238 12.6592 6.12101 12.5431 8.71543 12.3107L9.00201 12.2851C10.5872 12.1431 11.3798 12.0721 11.9836 11.6232C12.5874 11.1743 12.8837 10.4357 13.4762 8.95852L13.5251 8.83677Z" stroke="black" stroke-width="1.5"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="header__icons--icon header__icons--cart">
+                            <a href="{{ cart_url }}" class="cart-link">
+                                <div class="cart-svg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M4.66663 6H7.22511C7.92083 6 8.26869 6 8.53058 6.18876C8.79246 6.37752 8.90247 6.70753 9.12247 7.36754L9.99996 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M23.3333 23.3333H10.7345C10.1233 23.3333 9.81775 23.3333 9.60644 23.2276C9.31329 23.0808 9.11067 22.7997 9.06417 22.4752C9.03064 22.2413 9.12728 21.9514 9.32055 21.3716V21.3716C9.53467 20.7292 9.64173 20.408 9.82312 20.1582C10.0746 19.8119 10.4304 19.5554 10.8384 19.4264C11.1328 19.3333 11.4713 19.3333 12.1485 19.3333H19.3333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M19.6787 19.3333H13.971C12.6917 19.3333 12.0521 19.3333 11.5512 19.003C11.0502 18.6727 10.7983 18.0848 10.2944 16.909L9.12556 14.1818C8.31606 12.2929 7.91131 11.3485 8.35592 10.6743C8.80053 10 9.82802 10 11.883 10H22.1638C24.4629 10 25.6124 10 26.046 10.7471C26.4795 11.4942 25.9092 12.4923 24.7686 14.4884L23.1517 17.3179C22.5898 18.3013 22.3088 18.793 21.8432 19.0632C21.3777 19.3333 20.8114 19.3333 19.6787 19.3333Z" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="22.6667" cy="26.6667" r="1.33333" fill="black"/>
+                                <circle cx="12" cy="26.6667" r="1.33333" fill="black"/>
+                                </svg>
+                                <span class="cart-count">{{ cart_count }}</span>
+                                </div>
+                                <span class="cart-amount">{{ cart_total|raw }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>    
+            </div>
+            <div class="search__mobile">
+                <div class="header__searchbox">
+                    {% include "views/partial/searchform__mb.twig" %}
                 </div>
-                <div class="header__mobile-menu">
+            </div>
+            <div class="header__up">
+                <div class="wrapper content-wrapper">
+                    <div class="header__menu--menuwrap">
+                        <div class="header__menu-wrapper">
+                                {% include 'menu.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+                        </div>
+                    </div>
+                    <div class="header__mobile">
+                        
+                    
+                        {# <div class="header__mobile-menu">
+                            <div class="header__tabs">
+                                <button id="tab1" class="header__tab">Kategorie</button>
+                                <button id="tab2" class="header__tab">Menu</button>
+                            </div>
+
                             <div class="header__menu-wrapper">
                                 <div class="header__menu-content" id="menu1">
-                    {% include 'menumobile.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
-                </div>
+                                    {% include 'menumobile.twig' with {items: product_cat_menu_mb, i: 0, classes: 'header__menu'} %}
+                                </div>
+                                <div class="header__menu-content" id="menu2">
+                                    {% include 'menumobile.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+                                </div>
+                            </div>
+                        </div> #}
+                        <div class="header__mobile-menu">
+
+                            <div class="header__menu-wrapper">
+                                <div class="header__menu-content" id="menu1">
+                                    {% include 'menumobile.twig' with {
+                                        items: menus.menu_header.items,
+                                        level: 0,
+                                        menu_id: 'menu2'
+                                    } %}
+                                </div>
                             </div>
                         </div>
-                        <div class="mobileswap">
-                <div class="menumobilebtn">
-                    {% include 'menu-btn.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}
+                    </div> 
                 </div>
-                                    
-                        
-                        </div>
-
-                {# <div class="menumobileextra">  {% include 'menuextra.twig' with {items: menus.menu_header.items, classes: 'header__menu'} %}</div> #}
             </div>
         </div>
     </div>

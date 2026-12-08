@@ -1,11 +1,6 @@
 @use "../../modules/index" as *;
 .shop {
     width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 40px 20px 70px;
-
-
     &__catalog {
         display: grid;
         gap: 30px;
@@ -176,8 +171,8 @@
         }
 
         .current {
-            background: #b58b63;
-            border-color: #b58b63;
+            background: $accent-color;
+            border-color: $accent-color;
             color: #fff;
         }
     }
@@ -200,7 +195,7 @@
 
 @media (max-width: 767px) {
     .shop {
-        padding: 25px 15px 45px;
+        padding: 25px 5px 45px;
 
         &__title {
             font-size: 25px;
@@ -212,6 +207,78 @@
         gap: 20px 12px;
     }
 }
+.shop{
+    &__catalog{
+        &--top{
+            gap: 0px;
+            .shop-filters__title{
+                @include to (768px){
+                    font-size: 24px !important;
+                    padding-left: 10px;
+                }
+            }
+            .shop__results{
+                @include to (768px){
+                    margin-top: 15px;
+                }
+            }
+            .shop__filters{
+                .widget-woof{
+                    margin-bottom: 10px !important;
+                    .woof_redraw_zone{
+                        display: flex;
+                        align-items: flex-start;
+                        justify-content: flex-start;
+                        flex-wrap: wrap;
+                        .woof_container{
+                            width: calc(25% - 10px);
+                            @include to (1280px){
+                                width: calc(33% - 10px);
+                            }
+                            @include to (880px){
+                                width: calc(50% - 10px);
+                            }
+                            @include to (768px){
+                                width: 100%;
+                            }
+                            .woof_container_inner{
+                                padding: 0px;
+                                position: relative; 
+                            }
+                            .woof_block_html_items {
+                                padding: 10px 0;
+                                position: absolute;
+                                z-index: 100;
+                                background: #fff;
+                                width: 100%;
+                                border: 1px solid #B79556; 
+                                @include to (768px){
+                                    position: relative;
+                                }
+                                .woof_list{
+                                    li{
+                                        position: relative;
+                                        display: flex;
+                                        flex-direction: row-reverse;
+                                        justify-content: space-between;
+                                        border-bottom: 1px solid #F1EDE6;
+                                        padding: 3px 13px 3px 16px;
+                                        transition-duration: 0.2s;
+                                        &:hover{
+                                            background: #F3EEE6;  
+                                            transition-duration: 0.2s;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 
 .woof_products_top_panel_ul .woof_reset_button_2{
     border: 1px solid #B79556;
@@ -294,6 +361,18 @@
     // background-color: #fff;
     padding: 5px 0px;
     padding-top: 15px;
+    .shop-filters__title{
+        font-size: 28px;
+    }
+    .woof-padding-1{
+        padding-left: 15px !important;
+    }
+    .woof-padding-2{
+        padding-left: 20px !important;
+    }
+    .woof-padding-3{
+        padding-left: 25px !important;
+    }
     .resp-sidebar-wrapper{
         @include to (760px){
             bottom: 0;
@@ -305,6 +384,124 @@
         padding: 15px 0px;
         // background: #fff;   
     }
+    .woof-more-toggle{
+        font-family: "Montserrat";
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.3em;
+        letter-spacing: 0.32px;
+        color: #222;
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        height: 53px;
+        padding: 15px;
+        padding-left: 53px;
+        background-image: url("/wp-content/themes/demoshop/assets/gfx/candle-2.svg");
+        background-position: center;
+        background-position-x: 13px;
+        background-repeat: no-repeat;
+        background-size: 20px;
+        width: 100%;
+        cursor: pointer;
+        &:hover{
+            text-decoration: underline;
+        }
+    }
+    .wpb_category_n_menu_accordion{
+        padding: 13px 19px;
+        background-color: #fff;
+        margin-bottom: 40px;
+        li{
+            margin-bottom: 15px;
+            background-color: rgba(255,255,255,0) !important;
+            a{
+                background-color: rgba(255,255,255,0) !important;
+                font-family: "Montserrat";
+                border: none !important;
+                position: relative;
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 1.3em;
+                color: #221F20!important;
+                padding: 5px;
+                padding-left: 2px !important;
+                padding-right: 53px;
+                &:hover{
+                    padding: 5px;
+                    padding-right: 53px;
+                    padding-left: 0;
+                    border:none;
+                    color: #fff !important;
+                    background-color: $black !important;
+                    .wpb-submenu-indicator {
+                        color:#fff;
+                    }
+                }
+            }
+            &:hover{
+                border:none;
+            }
+            .wpb-wmca-cat-count{
+                background-color: #fff;
+                right: 15px;
+            }
+            &.current-cat{
+                & > a{
+                    border:none;
+                    color: #232323 !important;
+                    padding: 5px;
+                    padding-left: 13px;
+                    padding-right: 45px !important;
+                    font-weight: 600;
+                    background-color: rgba(255,255,255,0) !important;
+                    &::after{
+                        background-color: #232323;
+                    }
+                    &:hover{
+                        padding: 5px;
+                        padding-left: 0;
+                        padding-right: 45px !important;
+                        border:none;
+                        color: #fff !important;
+                        background-color: $primary-color !important;
+                        .wpb-submenu-indicator {
+                            color:#fff;
+                        }
+                    }
+                }
+            }
+            ul{
+                li{
+                    a{
+                        font-size: 14px;
+                    }
+                }
+            }
+            .children{
+                padding-left: 10px !important;
+                a{
+                    &::after{
+                        width: 6px;
+                        height: 6px;
+                        top: 19px;
+                    }
+                }
+            }
+        }
+    }
+    .wpb_category_n_menu_accordion_list{
+        display: flex;
+        flex-direction: column;
+        li{
+            order: 10;
+        }
+        .children{
+            background: #fff;
+        }
+    }
     .bapf_head{ 
         margin-top: 30px !important;
         h3{
@@ -314,6 +511,11 @@
             font-style: normal;
             font-weight: 500;
             line-height: normal;
+        }
+    }
+    .woof_container{
+        &.hidden{
+            display: none;
         }
     }
     .bapf_stylecolor{
@@ -625,6 +827,9 @@
                         .icheckbox_square-blue{
                             width: 22px;
                             background-color: rgba(255,255,255,0);
+                            &.checked{
+                                background-color: #AE8F5C; 
+                            }
                         }
                         .woof_checkbox_label {
                             width: calc(100% - 25px);

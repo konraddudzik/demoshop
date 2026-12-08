@@ -1,0 +1,188 @@
+@use "../../modules/index" as *;
+.woocommerce-NoticeGroup.woocommerce-NoticeGroup-checkout{
+    width: 100%;
+}
+.checkout{
+    .optional{
+        display: none !important;
+    }
+    #billing_in_field{
+        .optional{
+            display: none;
+        }
+        .li_text{
+            font-size: 12px;
+        }
+    }
+    #billing_invoice_field{
+        .optional{
+            display: none;
+        }
+
+    }
+    #billing_invoicetext_field{
+        .optional,
+        .woocommerce-input-wrapper{
+            display: none;
+        }
+        label{
+            font-size: 12px;
+        }
+    }
+    .cart-subtotal{
+        display: none;
+    }
+    &.woocommerce-checkout{
+        justify-content: space-between;
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        #order_review_heading{
+            display: none;
+        }
+        .order-total{
+            bdi,
+            bdi *{
+                color: #fff !important;
+            }
+        }
+        #order_review{
+            width: calc(50% - 15px);
+            border:1px solid $gray;
+            padding: 15px;
+            @include to (920px){
+                width: 100%;
+                padding: 3px;
+            }
+            h3{
+                font-family: 'Montserrat';
+                font-style: normal;
+                font-weight: 700;
+                font-size: 20px;
+                line-height: 1.3em;
+                color: #000000;
+            }
+        }
+        #payment{
+            background-color: #fff;
+        }
+        .shop_table{
+            border:none !important;
+        }
+        .woocommerce-billing-fields{
+            h3{
+                font-family: 'Montserrat';
+                font-style: normal;
+                font-weight: 700;
+                font-size: 20px;
+                line-height: 1.3em;
+                color: #000000;
+            }
+        }
+    }
+}
+.woocommerce{
+    .col2-set{
+        display: flex;
+        flex-direction: column;
+        &#customer_details{
+            width: calc(50% - 15px);
+            @include to (920px){
+                width: 100%;
+            }
+            .form-row-first,
+            .form-row-last{
+                @include to (600px){
+                    width: 100%;
+                }
+            }
+        }
+        .col-1,
+        .col-2{
+            flex: 0 0 100%;
+            max-width: 100%;
+            width: 100% !important;
+        }
+        .col-1{
+            border:1px solid $gray;
+            padding: 15px;
+        }
+    }
+}
+form{
+    .form-row{
+        display: flex;
+        flex-direction: column;
+        input[type=text],
+        input[type=tel],
+        input[type=email],
+        input[type=password],
+        select,
+        textarea{
+            padding: 10px 15px !important;
+            width: 100% !important;
+            background: #fff !important;
+            border: 1px solid rgba(26, 24, 24, 1) !important;
+            box-sizing: border-box;
+            max-height: 120px;
+            
+        }
+        #place_order{
+            width: 100%;
+            background-color: $accent-color;
+            transition-duration: 0.2s;
+            color: #000;
+            padding: 15px;
+            &:hover{
+                background-color: #000;
+                color: #fff;
+                transition-duration: 0.2s;
+            }
+        }
+        .woocommerce-privacy-policy-text{
+            display: none !important;
+        }
+        .select2-container .select2-selection--single{
+            height: 40px !important;
+            background-color: rgba(210, 218, 237, 0.17) !important;
+        }
+        
+        .select2-container--default .select2-selection--single .select2-selection__arrow{
+            height: 40px !important;
+            background-color: rgba(210, 218, 237, 0.17) !important;
+        }
+        
+        .select2-container--default .select2-selection--single .select2-selection__rendered{
+            line-height: 40px !important;
+            background-color: rgba(210, 218, 237, 0.17) !important;
+        }
+        textarea{
+            height: 120px;
+        }
+    }
+}
+
+.woocommerce-order-received{
+.woocommerce{
+    .woocommerce-thankyou-order-received{
+        text-align: center;
+        font-weight: bold;
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    .woocommerce-bacs-bank-details{
+        .wc-bacs-bank-details-heading,
+        .wc-bacs-bank-details-account-name{
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .wc-bacs-bank-details {
+            margin-top: 30px;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            border-top: 2px solid #F4F2F3;
+            border-bottom: 2px solid #F4F2F3;
+        }
+    }
+}
+}

@@ -1,3 +1,18 @@
-<nav class="mobile-menu" role="navigation" aria-label="Mobile nawigacja">
+{# {% if items %}
+    <ul id="menumain" class="menu menu-parent-{{ i + 1 }}">
+        {% for item in items %}
+            <li class="{{ item.classes | join(' ') }}">
+                <a target="{{ item.target }}" href="{{ item.link }}">{{ item.title }}</a>
+
+                {% if 'menu-item-64' in item.classes %}
+                    {% include "menu.twig" with {'items': product_cat_menu, i: i + 1} %}
+                {% else %}
+                    {% include "menu.twig" with {'items': item.children, i: i + 1} %}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %} #}
+<nav class="mobile-menu">
   {% include 'menumobile-level.twig' with {items: items, level: 0,  submenu_id: 'root', parent_submenu_id: '',menu_id: menu_id|default('')} %}
 </nav>

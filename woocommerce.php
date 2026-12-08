@@ -144,16 +144,41 @@ if (
 
     $context['filters_widgets'] = ob_get_clean();
     // Tytuł i opis archiwum.
+    
     if ( is_product_taxonomy() ) {
 
         $term = get_queried_object();
 
-        $context['title'] = single_term_title( '', false );
+        // Domyślna nazwa kategorii
+        $context['title'] = single_term_title('', false);
+
+        // Standardowy opis kategorii WooCommerce
         $context['description'] = term_description(
             $term->term_id,
             $term->taxonomy
         );
 
+        // Pola ACF kategorii
+        if ( function_exists('get_field') ) {
+
+            $custom_h1 = get_field(
+                'custom_h1',
+                $term->taxonomy . '_' . $term->term_id
+            );
+
+            $short_description = get_field(
+                'opis_gorny_kategorii',
+                $term->taxonomy . '_' . $term->term_id
+            );
+
+            // Nadpisanie H1, jeśli pole jest uzupełnione
+            if ( ! empty($custom_h1) ) {
+                $context['title'] = $custom_h1;
+            }
+
+            // Krótki opis nad produktami
+            $context['short_description'] = $short_description;
+        }
     } elseif ( is_search() ) {
 
         $context['title'] = sprintf(

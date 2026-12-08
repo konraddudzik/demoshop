@@ -157,3 +157,136 @@ add_filter('timber/twig', function ($twig) {
 
     return $twig;
 });
+
+
+
+
+
+// Budowanie listy kategorii na menu cats_menu
+
+add_filter( 'timber/context', function ( $context ) {
+
+	$top = get_terms( [
+		'taxonomy'   => 'product_cat',
+		'hide_empty' => true,
+		'parent'     => 0,
+	] );
+
+	$context['product_cat_menu_mb'] = array_map(
+		'build_term_item_mb',
+		$top
+	);
+
+	return $context;
+} );
+
+/**
+ * Rekurencyjnie buduje strukturę kategorii
+ * kompatybilną z Timber\MenuItem.
+ *
+ * @param WP_Term $term
+ * @param int     $depth
+ * @return array
+ */
+function build_term_item_mb( WP_Term $term, int $depth = 0 ): array {
+
+	$item = [
+		'id'      => $term->term_id,
+		'title'   => $term->name,
+		'link'    => get_term_link( $term ),
+		'target'  => '_self',
+
+		// klasy w formacie z wp_nav_menu()
+		'classes' => [
+			'menu-item',
+			'menu-item-' . $term->term_id,
+			'menu-item-type-taxonomy',
+			'menu-item-object-product_cat',
+			'menu-item-depth-' . $depth,
+		],
+
+		// a11y
+		'aria'    => [
+			'haspopup' => 'false',
+		],
+
+		'children' => [],
+	];
+
+	/* ------ rekurencja ------ */
+	$children = get_terms( [
+		'taxonomy'   => 'product_cat',
+		'hide_empty' => true,      // zwykle chcesz pomijać puste
+		'parent'     => $term->term_id,
+	] );
+
+	if ( $children ) {
+		$item['classes'][]      = 'menu-item-has-children';
+		$item['aria']['haspopup'] = 'true';
+
+		$item['children'] = array_map(
+			function ( $child ) use ( $depth ) {
+				return build_term_item_mb( $child, $depth + 1 );   // ← tu była pomyłka
+			},
+			$children
+		);
+	}
+
+	return $item;
+}
+
+
+function build_term_item( WP_Term $term ) {
+	$icon_id  = get_term_meta( $term->term_id, 'thumbnail_id', true );
+	$icon_url = $icon_id ? wp_get_attachment_image_url( $icon_id, 'thumbnail' ) : '';
+	return [
+		'id'       => $term->term_id,
+		'title'    => $term->name,
+		'link'     => get_term_link( $term ),
+		'icon'     => $icon_url,
+		'children' => array_map(
+			'build_term_item',
+			get_terms( [
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => true,
+				'parent'     => $term->term_id,
+			] )
+		),
+	];
+}
+
+add_filter( 'timber/context', function ( $context ) {
+	$parent_terms = get_terms( [
+		'taxonomy'   => 'product_cat',
+		'hide_empty' => true,
+		'parent'     => 0,
+	] );
+
+	$context['product_cat_menu'] = array_map( 'build_term_item', $parent_terms );
+
+	return $context;
+} );
+
+
+
+/**
+ * Aktualizacja licznika i wartości koszyka przez AJAX.
+ */
+add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
+
+    if ( ! WC()->cart ) {
+        return $fragments;
+    }
+
+    $fragments['span.cart-count'] = sprintf(
+        '<span class="cart-count">%s</span>',
+        WC()->cart->get_cart_contents_count()
+    );
+
+    $fragments['span.cart-amount'] = sprintf(
+        '<span class="cart-amount">%s</span>',
+        WC()->cart->get_cart_total()
+    );
+
+    return $fragments;
+});

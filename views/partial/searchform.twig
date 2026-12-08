@@ -1,0 +1,66 @@
+{% import _self as macros %}
+
+{% macro cat_options(terms, depth) %}
+    {% for term in terms %}
+        {# Ignorujemy nie-rooty na wejściu (nie powinny się tu pojawić, ale dla bezpieczeństwa) #}
+        {% if depth == 0 and term.parent != 0 %}
+            {# Pomijamy nie-rootowe kategorie w pierwszym wejściu #}
+        {% else %}
+            {# Wcięcie wg głębokości #}
+            {% set indent = '' %}
+            {% for i in 0..depth  %}
+                {% set indent = indent ~ '– ' %}
+            {% endfor %}
+
+            <option value="{{ term.slug }}">{{ indent ~ term.name }}</option>
+
+            {# Pobieranie dzieci danego terminu, posortowane wg menu_order #}
+            {% set children = fn('get_terms', {
+                taxonomy: 'product_cat',
+                hide_empty: true,
+                parent: term.term_id,
+                orderby: 'menu_order',
+                order: 'ASC'
+            }) %}
+
+            {{ _self.cat_options(children, depth + 1) }}
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+
+<form role="search" method="get" action="{{ site.url }}" class="product-search-form">
+  <div class="search-wrapper">
+    <input
+        type="search"
+        name="s"
+        id="search-input"
+        value="{{ fn('get_search_query') }}"
+        placeholder="Czego potrzebujesz?"
+        autocomplete="off"
+    />
+
+    {# Pobieramy główne kategorie (parent = 0) #}
+    {% set root_categories = fn('get_terms', 'product_cat', {
+        'hide_empty': true,
+        'parent': 0,
+        'orderby': 'menu_order',
+        'order': 'ASC'
+    }) %}
+
+    <select name="product_cat" class="search-category">
+        <option value="">WYBIERZ KATEGORIĘ</option>
+        {{ macros.cat_options(root_categories, 0) }}
+    </select>
+
+    <input type="hidden" name="post_type" value="product" />
+
+    <button type="submit" class="search-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M10.875 18.75C15.2242 18.75 18.75 15.2242 18.75 10.875C18.75 6.52576 15.2242 3 10.875 3C6.52576 3 3 6.52576 3 10.875C3 15.2242 6.52576 18.75 10.875 18.75Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.4431 16.4438L20.9994 21.0001" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <div id="search-suggestions" class="autocomplete-results"></div>
+  </div>
+</form>

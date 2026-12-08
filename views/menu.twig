@@ -1,37 +1,44 @@
+{# {% if items %}
+    <ul id="menumain" class="menu menu-parent-{{ i + 1 }}">
+        {% for item in items %}
+            <li class="{{ item.classes | join(' ') }}">
+                <a target="{{ item.target }}" href="{{ item.link }}" aria-haspopup="{{ item.children ? 'true' : 'false' }}"
+   aria-expanded="false">{{ item.title }}</a>
+
+                {% if 'menu-item-64' in item.classes %}
+                    {% include "menu.twig" with {'items': product_cat_menu, i: i + 1} %}
+                {% else %}
+                    {% include "menu.twig" with {'items': item.children, i: i + 1} %}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %} #}
 {% if items %}
-	<ul id="menumain" class="menu menu-parent-{{ i + 1 }}" role="navigation" aria-label="Główna nawigacja">
+	<ul id="menumain" class="menu menu-parent-{{ i + 1 }}">
 		{% for item in items %}
 			{# Główna logika -- rozpoznaj „Kategorie” (menu-item-64) #}
-			{% if 'menu-item-3540' in item.classes %} 
+			{% if 'cats_menu' in item.classes %}
 				<li class="{{ (item.classes|join(' ')) ~ ' cats_menu' }}">
 					<a  href="{{ item.link }}"
 						target="{{ item.target }}"
 						aria-haspopup="true"
-						aria-expanded="false" data-ga-event="Header_Nav">
+						aria-expanded="false">
 						{{ item.title }}
 					</a>
 
 					{# Wczytujemy dedykowany szablon #}
-					{% include "menucats.twig" with { items: item.children, i: i + 1 } %}
+					{% include "menucats.twig" with { items: product_cat_menu } %}
 				</li>
 			{% else %}
 				<li class="{{ item.classes|join(' ') }}">
-					
-					{% if item.id == "51" %}
 					<a  href="{{ item.link }}"
 						target="{{ item.target }}"
 						aria-haspopup="{{ item.children ? 'true' : 'false' }}"
-						aria-expanded="false" data-ga-event="CTA_Header">
+						aria-expanded="false">
 						{{ item.title }}
 					</a>
-					{% else %}
-					<a  href="{{ item.link }}"
-						target="{{ item.target }}"
-						aria-haspopup="{{ item.children ? 'true' : 'false' }}"
-						aria-expanded="false" data-ga-event="Header_Nav">
-						{{ item.title }}
-					</a>	
-					{% endif %}
+
 					{% include "menu.twig" with { items: item.children, i: i + 1 } %}
 				</li>
 			{% endif %}

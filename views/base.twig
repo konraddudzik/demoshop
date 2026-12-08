@@ -13,11 +13,11 @@
 {% include 'partial/header.twig' %}
 <section id="content" role="main" class="content-wrapper">
 <div class="backtotop">
-    <img src="/wp-content/themes/demoshop/assets/gfx/backtotop.png" alt="backtotop">
+    {# <img src="/wp-content/themes/demoshop/assets/gfx/backtotop.png" alt="backtotop"> #}
 </div>
-    <div class="wrapper">
+    {# <div class="wrapper"> #}
         {# {% if title %}<h1>{{ title }}</h1>{% endif %} #}
-    </div>
+    {# </div> #}
     <div class="wrapper__main {{ sidebar_class }}">
         {% block content %}
             Sorry, no content
@@ -36,5 +36,57 @@
     </footer>
     {{ function('wp_footer') }}
 {% endblock %}
+
+
+
+
+<div class="cart-popup" id="cart-popup" aria-hidden="true">
+
+    <div class="cart-popup__overlay"></div>
+
+    <div
+        class="cart-popup__content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-popup-title"
+    >
+
+        <button
+            type="button"
+            class="cart-popup__close"
+            aria-label="Zamknij"
+        >
+            &times;
+        </button>
+
+        <div class="cart-popup__icon">
+            <span>✓</span>
+        </div>
+
+        <h2 id="cart-popup-title">
+            Produkt dodany do koszyka
+        </h2>
+
+        <p>
+            Produkt został dodany do Twojego koszyka.
+        </p>
+
+        <div class="cart-popup__buttons">
+
+            <button type="button" class="cart-popup__continue">
+                Kontynuuj zakupy
+            </button>
+
+            <a href="{{ cart_url }}" class="cart-popup__go-cart">
+                Przejdź do koszyka
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 </body>
 </html>

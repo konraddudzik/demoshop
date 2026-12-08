@@ -48,6 +48,28 @@ class StarterSite extends Site {
 		$context['menu']  = Timber::get_menu();
 		$context['site']  = $this;
 
+		/* ---------- Koszyk WooCommerce ---------- */
+		// URL koszyka można podać zawsze – nie wymaga sesji.
+		$context['cart_url'] = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#';
+		// Panel admina (np. edytor bloków): zwracamy puste wartości.
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			$context['cart_count'] = 0;
+			$context['cart_total'] = wc_price( 0 );
+		}
+		// Front‑end lub AJAX – sprawdzamy, czy koszyk jest zainicjalizowany.
+		elseif ( function_exists( 'WC' ) && WC()->cart ) {
+			$context['cart_count'] = WC()->cart->get_cart_contents_count();
+			$context['cart_total'] = WC()->cart->get_cart_total(); // zwraca już sformatowaną cenę
+		}
+		// Fallback na wszelki wypadek (np. wczesny hook).
+		else {
+			$context['cart_count'] = 0;
+			$context['cart_total'] = wc_price( 0 );
+		}
+
+
+
+
 		return $context;
 	}
 
@@ -142,6 +164,9 @@ class StarterSite extends Site {
         require_once 'libs/render_blocks_acf.php';
         require_once 'libs/woocommerce.php';
 		require_once 'libs/woocommerce/acf-products-slider.php';
+		require_once 'libs/woocommerce/cart.php';
+		require_once 'libs/woocommerce/account.php';
+		require_once 'libs/woocommerce/products-slider-shortcode.php';
     }
 
 	public function enqueue_scripts() {

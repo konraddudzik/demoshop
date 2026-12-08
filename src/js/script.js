@@ -7,16 +7,18 @@ import Header from './libs/header';
 
 import Swiper from 'swiper';
 import lightbox from 'lightbox2';
-// import './libs/before-after';
+import './libs/search';
 import './libs/shop';
 import './libs/slider';
 import './libs/other';
 import './libs/menumobile';
+import './libs/product';
+// import './libs/ins';
 
 // import './libs/counts';
 
 // import './libs/przedpo';
-import './libs/ins';
+
 // document.addEventListener('DOMContentLoaded', function() {
 //     // Znajdź wszystkie elementy z klasą zaczynającą się od "aos-"
 //     document.querySelectorAll('[class*="aos-"]').forEach(function(el) {

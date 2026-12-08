@@ -66,42 +66,37 @@
     max-width: 60%;
     margin-left: 0;
 }
-.section__title,
-.is-style-section__title{
-    font-family: 'Montserrat';
+.is-style-section__title,
+.section__title{
     font-style: normal;
-    font-weight: 500;
-    font-size: 52px;
-    line-height: 1.3em;
-    color: $black;
-    margin-bottom: 0;
     position: relative;
-    @include to (1290px){
-        font-size: 34px;
+    color: #1D1D1D;
+    font-family: Raleway;
+    font-size: 2.8em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.25em; /* 125% */
+    text-transform: uppercase;
+    @include to (1441px){
+        font-size: 2.3em;
     }
-    @include to (920px){
-        font-size: 24px;
+    @include to (600px){
+        font-size: 1.8em;
     }
     &--center{
         text-align: center;
-    }
-    &--upper{
-        text-transform: uppercase;
     }
     &--after{
         padding-top: 25px;
         &::after{
             width: 95px;
-            height: 2px;
-            background-color: $blue;
+            height: 5px;
+            background-color: $accent-color;
             position: absolute;
             content: '';
             left: 0;
             top: 0;
         }
-    }
-    b{
-        font-weight: 700;
     }
     &.section__title--center{
         &.section__title--after{
@@ -121,14 +116,35 @@
         }
     }
     &--low{
-        font-size: 32px;
-        font-weight: 300;
+        font-size: 2.2em;
+        @include to (1441px){
+            font-size: 1.6em;
+        }
         @include to (1200px){
-            font-size: 22px;
+            font-size: 1.4em;
         }
         @include to (920px){
-            font-size: 20px;
+            font-size: 1.3em
         }
+    }
+    &--verylow{
+        font-size: 1.2em;
+        @include to (920px){
+            font-size: 1.1em
+        }
+    }
+    &--upper{
+        text-transform: uppercase;
+    }
+    b{
+        color: $accent-color;
+        font-weight: inherit;
+        font-family: Raleway;
+    }
+    .red{
+        color: $red;
+        font-weight: inherit;
+        font-family: Raleway;
     }
 }
 body{

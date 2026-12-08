@@ -3,24 +3,24 @@
 <div class="cats_menu-dropdown">
 
 	{# === LEWA kolumna – poziom 1 (rodzice) === #}
-	<ul class="cats_menu__left" role="navigation" aria-label="nawigacja kategorii">
-	{% for cat in items %}
-		<li
-			class="cats_menu__parent{% if loop.first %} is-active{% endif %} {% if cat.children|length %} parent{% endif %}"
-			data-target="#cats-{{ cat.id }}">
-			<a href="{{ cat.link }}">
-			
-				<span class="cats_menu__label">
-					{% if cat.meta('icon') %}
-					{% set ic = cat.meta('icon') %}
-						<img src="{{ic.url}}" alt="{{cat.title}}">
-					{% endif %}
-					{{ cat.title }}
-				</span>
-			</a>
-		</li>
-	{% endfor %}
-</ul>
+	<ul class="cats_menu__left">
+		{% for cat in items %}
+			<li
+				class="cats_menu__parent{% if loop.first %} is-active{% endif %} {% if cat.children|length %} parent{% endif %}"
+				data-target="#cats-{{ cat.id }}">
+				<a href="{{ cat.link }}">
+					<span class="cats_menu__icon">
+						{% if cat.icon %}
+							<img src="{{ cat.icon }}" alt="" loading="lazy">
+						{% else %}
+							{# <span class="placeholder-icon" aria-hidden="true"></span> #}
+						{% endif %}
+					</span>
+					<span class="cats_menu__label">{{ cat.title }}</span>
+				</a>
+			</li>
+		{% endfor %}
+	</ul>
 
 	{# === PRAWA część – panele dla aktywnego rodzica === #}
 	<div class="cats_menu__right">

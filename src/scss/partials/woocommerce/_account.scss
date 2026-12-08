@@ -1,0 +1,342 @@
+@use "../../modules/index" as *;
+.woocommerce-account .woocommerce{
+    display: flex;
+    flex-wrap: wrap;
+    .woocommerce-notices-wrapper{
+        width: 100%;
+    }
+    .extra-column{
+        width: 100%;
+        a{
+            border-radius: 0;
+            padding: 10px 15px;
+            color: #000;
+            background-color: $accent-color;
+            &:hover{
+                color: #fff;
+                background-color: #000;
+            }
+        }
+    }
+}
+.woocommerce-account .woocommerce-MyAccount-navigation {
+	width: 20%;
+    @include to (920px){
+    width: 90%;
+    } 
+}
+.woocommerce-account{
+    .entry-content{
+        .woocommerce{
+            display: flex;
+            justify-content: space-between;
+            background-color: #fff;
+            padding: 10px;
+            flex-wrap: wrap; 
+            .extra-column{
+                margin: 0 auto;
+                margin-bottom: 50px;
+            }
+            .woocommerce-notices-wrapper{
+                width: 100%;
+            }
+            @include to (920px){
+                flex-direction: column; 
+            }
+        }
+    }
+    .hideac{
+        display: none;
+    }
+    .regibtns{
+        padding-top: 25px;
+        width: 45%;
+        margin: 0 auto; 
+        @include to (960px){
+            width: 100%; 
+            max-width: 350px;
+        }
+        h2{
+            color: #333333;
+            font-weight: 300;
+            margin: 0 0 0.5407911001em;
+            font-size: 32px;
+        }
+        .registwhy{
+            margin-top: 30px;
+            ul{
+                margin-left: 20px;
+                margin-top: 15px;
+            }
+        }
+    }
+    .notaccount,
+    .notlogin{
+        background-color: #fff;
+        border: 2px solid $black;
+        color: $black;
+        padding: 10px 20px;
+        cursor: pointer;
+        text-align: center;
+        transition-duration: 0.2s;
+        font-weight: bold;
+        width: 100%;
+        &:hover{
+            background-color: $black;
+            color: #fff;
+            transition-duration: 0.2s;
+        }
+    }
+    .woocommerce-MyAccount-content{
+        a{
+            // color: #000;
+        }
+    }
+    #customer_login{
+        width: 48%;
+        display: flex;
+        flex-wrap: wrap;
+        a{
+            color: #000;
+        }
+        .show-password-input{
+            right: 20px;
+        }
+        @include to (920px){
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        .afreg_extra_fields{
+            .afreg_extra_fields .input-text, .input-select{
+                min-height: 50px !important;
+                height: 50px !important;
+            }
+        }
+        .col-1{
+            #password,
+            #username{
+                width: 97% !important;
+            }
+        }
+        .col-2{
+            display: none;
+            & > h2{
+                // display: none;
+            }
+            form{
+                & > *{ 
+                    order: 10;
+                }
+                .afreg_extra_fields{
+                    order: 0;
+                }
+                .afreg_extra_fields:first-of-type{
+                    order: 3;
+                }
+                & > .form-row-wide{
+                    order: 1;
+                }
+                .form-row.afreg_full_field,
+                #reg_email,
+                #reg_password{
+                    width: 97% !important; 
+                }
+            }
+        }
+    } 
+}
+.logged-in{
+    &.woocommerce-account{
+        .entry-content{
+            .woocommerce{
+                flex-wrap: nowrap;
+                .woocommerce-notices-wrapper{
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+.woocommerce-account .woocommerce-MyAccount-content {
+  display: inline-block;
+  float: left;
+  margin-left: 1%;
+  width: 75%;
+  background-color: #fff;
+  padding: 10px;
+    @include to (920px){
+    width: 90%;
+    margin-left: 0;
+    }
+    fieldset{
+        background-color: #fff;
+    }
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation ul {
+    padding: 10px;
+	border-top: 1px solid #eee;
+    background-color: #fff;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation ul li {
+	list-style: none;
+	border-bottom: 1px solid #eee;
+	padding-bottom: 0;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation ul li.is-active a:before {
+	opacity: 1;
+}
+.woocommerce-account *{
+    font-family: "Montserrat";
+}
+.woocommerce-account .woocommerce-MyAccount-navigation ul li a {
+	padding: 10px 5px;
+	display: block;
+    color: #000;
+    font-family: "Montserrat";
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation ul li a:hover:before {
+	opacity: 1;
+    color: $accent-color;
+}
+.woocommerce-account .woocommerce-MyAccount-content .edit{
+    width: 100%;
+    text-decoration: underline;
+    margin-bottom: 15px;
+}
+.woocommerce-account .woocommerce-MyAccount-content h2 {
+    font-family: "Montserrat";
+	font-size: 25px;
+    text-align: center;
+	font-weight: 600;
+    @include to (920px){
+        width: 90%;
+    }
+}
+
+.woocommerce-account p.order-again {
+    text-align: right;
+}
+
+.woocommerce-account .woocommerce-EditAccountForm input[type="submit"] {
+    margin-top: 50px;
+    float: right;
+}
+.woocommerce-account{
+    .page-wrapper{
+        padding-top: 20px;
+    }
+    .woocommerce-order-downloads{
+        .download-file{
+            a{
+                background-color: $accent-color;
+                font-size: 10px;
+            }
+        }
+    }
+    .wc_sc_coupon_actions_wrapper{
+        display: none;
+    }
+    .col-1,
+    .col-2{
+        flex: 0 0 100%;
+        max-width: 100%;
+        border: 1px solid #EFF1F5;
+        padding: 15px;
+    }
+    input[type=text],
+    input[type=password],
+    input[type=tel],
+    input[type=email]{
+        width: 100%;
+        background: #FFFFFF;
+        border: 1px solid #D9D9D9;
+        border-radius: 0px;
+        max-height: 120px;
+        resize: none;
+        font-family: "Montserrat";
+        box-shadow: none;
+        box-sizing: border-box;
+        margin-left:5px;
+    }
+    // .woocommerce-address-fields{
+    //     .form-row{
+    //         width: 100%;
+    //         label{
+    //             min-width: 100%;
+    //         }
+    //         & > span{
+    //             width: 100%;
+    //             max-width: 600px;
+    //         }
+    //     }
+    // }
+}
+.woocommerce-form-login{
+    width: 100%;
+}
+.woocommerce-form-login__submit,
+.woocommerce-form-register__submit,
+.checkout_coupon .button{
+    background-color: $black;
+    color: #fff;
+    transition-duration: 0.2s;
+    border-radius: 0px;
+    &:hover{
+        background-color: $black;
+        color: #fff;
+    }
+}
+.checkout_coupon .input-text,
+.woocommerce-checkout .woocommerce-form.woocommerce-form-login input[type=text],
+.woocommerce-checkout .woocommerce-form.woocommerce-form-login input[type=password] {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 0px;
+    max-height: 120px;
+    resize: none;
+    font-family: "Montserrat";
+    box-shadow: none;
+    box-sizing: border-box;
+    margin-left:5px;
+}
+.woocommerce-additional-fields__field-wrapper textarea{
+    resize: none;
+}
+.woocommerce-form.woocommerce-form-register.register{
+    display: flex;
+    flex-direction: column;
+    .form-row{
+        order: 0;
+    }
+    .formcheck{
+        order: 5;
+    }
+    .woocommerce-form-row.form-row{
+        order: 10;
+        &.woocommerce-form-row--wide{
+            order: 3;
+        }
+    }
+    .woocommerce-privacy-policy-text{
+        order: 6;
+    }
+    .gr-comment-checkbox{
+        order:10;
+    }
+}
+.woocommerce-form__label.woocommerce-form__label-for-checkbox.woocommerce-form-login__rememberme{
+    margin-bottom: 15px;
+}
+.addresses header.title a{
+    width: 100px;
+    &::before {
+        color: $black;
+        content:'Utwórz';
+        width: 100px;
+    }
+}

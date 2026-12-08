@@ -2,22 +2,11 @@
 {% extends 'base.twig' %}
 
 {% block content %}
-
+    <div class="wrapper">
     {% do action('woocommerce_before_main_content') %}
+    </div>
 
     <main class="shop">
-
-        <header class="shop__header">
-
-            <h1 class="shop__title">{{ title }}</h1>
-
-            {% if description %}
-                <div class="shop__description">
-                    {{ description|raw }}
-                </div>
-            {% endif %}
-
-        </header>
 
         <div class="shop__catalog shop__catalog--{{ filters_layout|default('sidebar') }}">
 
@@ -40,7 +29,17 @@
             {% endif %}
 
             <div class="shop__results">
+                <header class="shop__header">
 
+            <h1 class="shop__title">{{ title }}</h1>
+
+            {% if short_description %}
+                <div class="shop__description shop__description--short">
+                    {{ short_description|raw }}
+                </div>
+            {% endif %}
+
+        </header>
                 {% if products %}
 
                     {% do action('woocommerce_before_shop_loop') %}
@@ -65,8 +64,13 @@
 
             </div>
 
+            <div class="separator"></div>
         </div>
-
+        {% if description %}
+            <div class="shop__description">
+                {{ description|raw }}
+            </div>
+        {% endif %}
     </main>
 
     {% do action('woocommerce_after_main_content') %}

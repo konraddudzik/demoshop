@@ -24,7 +24,7 @@ document.addEventListener('click', function (e) {
 function initWoofMoreToggle($container) {
     // 🔒 Uruchamiaj tylko na ekranach większych niż 720px
     if (window.innerWidth <= 720) return;
-
+    
     const $items = $container.find('.woof_container'); 
 
     // Jeśli już był toggle, usuń go
@@ -33,16 +33,17 @@ function initWoofMoreToggle($container) {
     if ($items.length > 4) {
         $items.each(function (index) {
             if (index >= 4) {
-                jQuery(this).addClass('hidden');
+                console.log($(this));
+                $(this).addClass('hidden');
             }
         });
 
-        const $toggle = jQuery('<div class="woof-more-toggle">Zobacz więcej filtrów - do sprawdzniea</div>');
+        const $toggle = $('<div class="woof-more-toggle">Zobacz więcej filtrów</div>');
         $container.append($toggle);
 
         $toggle.on('click', function () {
             $container.find('.woof_container.hidden').slideDown().removeClass('hidden');
-            jQuery(this).hide();
+            $(this).hide();
         });
     }
 }
@@ -53,7 +54,7 @@ function watchWoofZone() {
 
     const observer = new MutationObserver((mutations, obs) => {
         obs.disconnect();
-        initWoofMoreToggle(jQuery(target));
+        initWoofMoreToggle($(target));
 
         setTimeout(() => {
             obs.observe(target, { childList: true, subtree: true });
@@ -63,9 +64,84 @@ function watchWoofZone() {
     observer.observe(target, { childList: true, subtree: true });
 }
 
-jQuery(document).ready(function () {
+$(document).ready(function () {
     if (window.innerWidth > 720) {
-        initWoofMoreToggle(jQuery('.woof_redraw_zone'));
+        initWoofMoreToggle($('.woof_redraw_zone'));
         watchWoofZone();
     }
+});
+
+
+
+
+
+setTimeout(() => {
+$('.current-cat').parent().show();
+
+   if ($('.wpb-wmca-current-cat-parent').parent().hasClass('children')){
+      $('.wpb-wmca-current-cat-parent').parent().show();
+   }
+
+}, 3000);
+
+
+setTimeout(function() {
+      $('.shop__catalog--top .woof_front_toggle.woof_front_toggle_opened').removeClass('woof_front_toggle_opened');
+      $('.shop__catalog--top .woof_container_inner .woof_block_html_items').hide();
+
+ }, 500 );
+ $('.woof_front_toggle').on('click',function(){
+   if ($(this).hasClass('woof_front_toggle_opened')) {
+    return;
+  }
+    // Zamknij wszystkie inne otwarte elementy
+  $('.woof_front_toggle').not(this).removeClass('woof_front_toggle_opened');
+  $('.woof_block_html_items.woof_closed_block.woof_closed_block').slideUp(200);
+
+  // Przełącz klasę na klikniętym elemencie
+  $(this).toggleClass('woof_front_toggle_opened');
+})
+
+
+
+
+// CART POPUP
+
+
+jQuery(function ($) {
+
+    const $popup = $('#cart-popup');
+
+    if (!$popup.length) {
+        return;
+    }
+
+    function openCartPopup() {
+        $popup.addClass('is-open').attr('aria-hidden', 'false');
+        $('body').addClass('cart-popup-open');
+    }
+
+    function closeCartPopup() {
+        $popup.removeClass('is-open').attr('aria-hidden', 'true');
+        $('body').removeClass('cart-popup-open');
+    }
+
+    // WooCommerce: produkt dodany do koszyka AJAX-em.
+    $(document.body).on('added_to_cart', function () {
+        openCartPopup();
+    });
+
+    // Kontynuuj zakupy.
+    $popup.on('click', '.cart-popup__continue', closeCartPopup);
+
+    // Zamknięcie krzyżykiem lub kliknięciem tła.
+    $popup.on('click', '.cart-popup__close, .cart-popup__overlay', closeCartPopup);
+
+    // Zamknięcie klawiszem ESC.
+    $(document).on('keydown', function (event) {
+        if (event.key === 'Escape' && $popup.hasClass('is-open')) {
+            closeCartPopup();
+        }
+    });
+
 });
