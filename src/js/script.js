@@ -7,12 +7,15 @@ import Header from './libs/header';
 
 import Swiper from 'swiper';
 import lightbox from 'lightbox2';
+
+import './libs/sticky-sidebar';
 import './libs/search';
 import './libs/shop';
 import './libs/slider';
 import './libs/other';
 import './libs/menumobile';
 import './libs/product';
+import './libs/product-gallery';
 // import './libs/ins';
 
 // import './libs/counts';

@@ -216,12 +216,17 @@
         font-size: 16px;
         font-weight: 600;
         color: #242424;
-
-        del {
-            margin-right: 5px;
-            color: #999;
-            font-size: 13px;
-            font-weight: 400;
+        .custom-price-wrapper.ispromoprice{
+            display: flex;
+        }
+        .custom-price-regulardel {
+            bdi{
+                text-decoration: line-through;
+                color: #999;
+                font-size: 13px;
+                font-weight: 400;
+            }
+            margin-right: 8px;
         }
 
         ins {

@@ -27,11 +27,57 @@ if ( is_product() ) {
     }
 
     $product = wc_get_product( $post->ID );
-
+    $product_id = $context['post']->ID;
+    $context['product'] = $product;
     if ( ! $product ) {
         return;
     }
+    // Get related products
+    // Pobierz powiązane ID
+   $terms = wp_get_post_terms($product_id, 'product_cat', ['fields' => 'ids']);
 
+    $args = [
+        'post_type'      => 'product',
+        'posts_per_page' => 8,
+        'post__not_in'   => [$product_id],
+        'tax_query'      => [
+            [
+                'taxonomy' => 'product_cat',
+                'field'    => 'term_id',
+                'terms'    => $terms,
+            ],
+        ],
+        'orderby'        => 'rand',
+    ];
+
+    $context['related_products'] = Timber::get_posts($args);
+    // Restore the context and loop back to the main query loop.
+
+    $powiazane_produkty = get_field('produkty_powiazane', $product_id);
+
+    if ($powiazane_produkty) {
+        $powiazane_produkty_ar = array_map('trim', explode(' | ', $powiazane_produkty));
+        $powiazane_produkty_ids = [];
+
+        foreach ($powiazane_produkty_ar as $sku) {
+            $found_id = wc_get_product_id_by_sku($sku);
+            if ($found_id) {
+                $powiazane_produkty_ids[] = $found_id;
+            }
+        }
+
+        if (!empty($powiazane_produkty_ids)) {
+            $args_powiazane = [
+                'post_type'      => 'product',
+                'post__in'       => $powiazane_produkty_ids,
+                'orderby'        => 'post__in', // zachowaj kolejność z ACF
+                'posts_per_page' => -1
+            ];
+
+            $context['powiazane_produkty'] = Timber::get_posts($args_powiazane);
+        }
+    }
+    $content = apply_filters('the_content', $post->post_content);
     $context['post'] = $post;
     $context['product'] = $product;
 

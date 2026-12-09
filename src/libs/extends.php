@@ -123,3 +123,30 @@ add_filter('wpseo_breadcrumb_links', function($links) {
     return $links;
 });
 
+
+add_action('template_redirect', function () {
+    if (is_search() && get_query_var('post_type') === 'product') {
+        // Wymuszamy użycie szablonu search.php
+        add_filter('template_include', function ($template) {
+            return locate_template('search.php'); // Timber sam załaduje search.twig
+        });
+    }
+});
+add_action('pre_get_posts', function ($query) {
+    if (!is_admin() && $query->is_main_query() && $query->is_search()) {
+        if (isset($_GET['post_type']) && $_GET['post_type'] === 'product') {
+            $query->set('post_type', 'product');
+
+            // Jeśli product_cat istnieje i NIE jest pusty, ustaw filtr
+            if (!empty($_GET['product_cat'])) {
+                $query->set('tax_query', [
+                    [
+                        'taxonomy' => 'product_cat',
+                        'field'    => 'slug',
+                        'terms'    => sanitize_text_field($_GET['product_cat']),
+                    ],
+                ]);
+            }
+        }
+    }
+});

@@ -1,32 +1,89 @@
-
-{% extends 'base.twig' %}
+{% extends "base.twig" %}
 
 {% block content %}
-
-    {% do action('woocommerce_before_main_content') %}
-
-    <div class="single-product">
-
-        {% do action('woocommerce_before_single_product') %}
-
-        <div class="single-product__layout">
-
-            <div class="single-product__gallery">
-                {% do action('woocommerce_before_single_product_summary') %}
+    <section id="s{{loop.index}}" class="bread">
+        <div class="wrapper">
+            <div class="single__top--bread">
+                {% apply shortcodes %}
+                    [wpseo_breadcrumb]
+                {% endapply  %}
             </div>
-
-            <div class="single-product__summary">
-                {% do action('woocommerce_single_product_summary') %}
-            </div>
-
         </div>
+    </section>
+    <div class="product">
+        <div class="wrapper">
+            {% do action('woocommerce_before_single_product') %}
+            {% set product = function('wc_get_product', product.id) %}
+            {# Dane strukturalne Product generuje Yoast WooCommerce SEO (JSON-LD) - mikrodane usunięte, żeby nie dublować produktu #}
+            <article class="single-product-details {{ post.class }}">
 
-        {% do action('woocommerce_after_single_product_summary') %}
+                <div class="entry-images entry-images--desktop">
+                    {% do action('woocommerce_before_single_product_summary') %}
+                </div>
+        
+                <div class="summary entry-summary">
+                    <div class="summary__content">
+                        {% do action('woocommerce_single_product_summary') %}
+                        {# {% include ["views/woo/partials/loop_atr.twig"] %} #}
+                    </div>
+                </div>
+        
+                {% do action('woocommerce_after_single_product_summary') %}
+        
+        
+            </article>
+        </div>
+        <div class="separator"></div>
+        {% if powiazane_produkty %}
 
-        {% do action('woocommerce_after_single_product') %}
+            {% set powiazane_ids = [] %}
 
+            {% for powprod in powiazane_produkty %}
+                {% set powiazane_ids = powiazane_ids|merge([powprod.id]) %}
+            {% endfor %}
+
+            <div class="wrapper">
+
+                <div class="prod--sepbig"></div>
+                <div class="prod--sepbig"></div>
+
+                {{ function('do_shortcode',
+                    '[woo_products_slider ids="' ~ powiazane_ids|join(',') ~ '" title="DOSTĘPNE AKCESORIA" columns="4" tablet="3" mobile="2"]'
+                )|raw }}
+
+            </div>
+            <div class="separator"></div>
+        {% endif %}
+        <div class="wrapper">
+            <div class="separator"></div>
+            <div class="separator"></div>
+            {% if related_products|length > 0 %}
+
+                {% set related_ids = [] %}
+
+                {% for related_product in related_products %}
+                    {% set related_ids = related_ids|merge([related_product.id]) %}
+                {% endfor %}
+
+                <section class="related-products">
+
+                    {{ function('do_shortcode',
+                        '[woo_products_slider ids="' ~ related_ids|join(',') ~ '" title="PODOBNE PRODUKTY" columns="4" tablet="3" mobile="2"]'
+                    )|raw }}
+
+                </section>
+
+            {% endif %}
+            {% do action('woocommerce_after_single_product') %}
+            <div class="separator"></div>
+            <div class="separator"></div>
+        </div>
+        {# {% if post_content_processed %}
+            <div class="prod--sepbig"></div>
+            <div class="product-description">
+                {{ post_content_processed|raw }}
+            </div>
+        {% endif %} #}
     </div>
 
-    {% do action('woocommerce_after_main_content') %}
-
-{% endblock %}
+{% endblock  %}

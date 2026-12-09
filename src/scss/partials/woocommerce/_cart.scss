@@ -239,6 +239,9 @@
             img{
                 width: auto;
                 max-width: 100%;
+                max-width: 140px !important;
+                max-height: 97px;
+                object-fit: contain;
             }
         }
         @include to (720px){

@@ -167,6 +167,8 @@ class StarterSite extends Site {
 		require_once 'libs/woocommerce/cart.php';
 		require_once 'libs/woocommerce/account.php';
 		require_once 'libs/woocommerce/products-slider-shortcode.php';
+		require_once 'libs/woocommerce/product.php';
+		require_once 'libs/woocommerce/hax.php';
     }
 
 	public function enqueue_scripts() {
