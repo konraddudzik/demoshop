@@ -1,0 +1,66 @@
+asd
+<div
+    class="slidecart"
+    id="slidecart"
+    aria-hidden="true"
+    data-cart-mode="{{ cart_display_mode }}"
+    data-ajax-url="{{ function('admin_url', 'admin-ajax.php') }}"
+    data-cart-nonce="{{ function('wp_create_nonce', 'demoshop_update_cart') }}"
+>
+
+    <div class="slidecart__overlay js-slidecart-close"></div>
+
+    <div
+        class="slidecart__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="slidecart-title"
+    >
+
+        <div class="slidecart__header">
+
+            <h2 id="slidecart-title">
+                Twój koszyk
+                <span class="slidecart__count">({{ cart_count }})</span>
+            </h2>
+
+            <button
+                type="button"
+                class="slidecart__close js-slidecart-close"
+                aria-label="Zamknij koszyk"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="slidecart__content">
+
+            <div class="widget_shopping_cart_content">
+                {{ function('do_shortcode', '[woocommerce_mini_cart]')|raw }}
+            </div>
+
+        </div>
+
+        <div class="slidecart__footer">
+
+            <div class="slidecart__total">
+                <span>Razem:</span>
+                <strong class="slidecart__total-value">
+                    {{ cart_total|raw }}
+                </strong>
+            </div>
+
+            <a href="{{ cart_url }}" class="slidecart__button">
+                Przejdź do koszyka
+            </a>
+
+            <a href="{{ checkout_url }}" class="slidecart__button slidecart__button--checkout">
+                Przejdź do kasy
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

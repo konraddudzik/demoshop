@@ -17,3 +17,45 @@ function enable_gutenberg_for_products( $use_block_editor, $post_type ) {
     }
     return $use_block_editor;
 }
+
+
+
+add_shortcode('ti_wishlist_loop_button', function ($atts) {
+
+    $atts = shortcode_atts([
+        'product_id' => 0,
+    ], $atts);
+
+    $product_id = absint($atts['product_id']);
+
+    if (
+        !$product_id ||
+        !function_exists('tinvwl_view_addto_htmlloop')
+    ) {
+        return '';
+    }
+
+    global $product;
+
+    // Zapamiętujemy aktualny globalny produkt.
+    $original_product = $product ?? null;
+
+    // Ustawiamy produkt z aktualnej karty.
+    $product = wc_get_product($product_id);
+
+    if (!$product) {
+        $product = $original_product;
+        return '';
+    }
+
+    ob_start();
+
+    tinvwl_view_addto_htmlloop();
+
+    $output = ob_get_clean();
+
+    // Przywracamy poprzedni produkt.
+    $product = $original_product;
+
+    return $output;
+});

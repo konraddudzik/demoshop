@@ -2077,3 +2077,326 @@
 body.cart-popup-open {
     overflow: hidden;
 }
+
+// SIDECART
+
+.slidecart {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    visibility: hidden;
+    pointer-events: none;
+
+    &.is-open {
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, .45);
+        opacity: 0;
+        transition: opacity .3s ease;
+    }
+
+    &.is-open &__overlay {
+        opacity: 1;
+    }
+
+    &__panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 440px;
+        max-width: 100%;
+        height: 100%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform .3s ease;
+    }
+
+    &.is-open &__panel {
+        transform: translateX(0);
+    }
+
+    &__header,
+    &__footer {
+        padding: 24px;
+        flex-shrink: 0;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #eee;
+    }
+
+    &__header h2 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    &__close {
+        border: 0;
+        background: none;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    &__content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 24px;
+
+        // Lista produktów WooCommerce
+        .woocommerce-mini-cart {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        // Pojedynczy produkt
+        .woocommerce-mini-cart-item {
+            position: relative;
+            display: block;
+            min-height: 120px;
+            padding: 4px 0;
+            margin: 0;
+            border-bottom: 1px solid #eaeaea;
+
+            // Link produktu
+            > a:not(.remove) {
+                display: block;
+                height: 80px;
+                position: relative;
+                color: #222;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 1.4;
+                text-decoration: none;
+                padding-top: 4px;
+                padding-left: 100px;
+                &:hover {
+                    color: #777;
+                }
+
+                // Miniatura
+                img {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    float: none;
+                    width: 80px;
+                    height: 100%;
+                    object-fit: cover;
+                    margin: 0;
+                    border-radius: 4px;
+                }
+            }
+
+            // Przycisk usuwania
+            > .remove {
+                position: absolute;
+                top: 8px;
+                right: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 26px;
+                height: 26px;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background: #f5f5f5;
+                color: #555 !important;
+                font-size: 18px;
+                line-height: 1;
+                text-decoration: none;
+                transition: background .2s, color .2s;
+                z-index: 4;
+                &:hover {
+                    background: #222;
+                    color: #fff !important;
+                }
+            }
+
+            // Ilość i cena
+            .slidecart-product-quantity {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                margin-top: 12px;
+                min-width: 0;
+            }
+        }
+    }
+
+    &__footer {
+        border-top: 1px solid #eee;
+        background: #fff;
+    }
+
+    &__total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 16px;
+
+        strong {
+            font-size: 18px;
+        }
+    }
+
+    &__button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        text-align: center;
+        margin-top: 10px;
+        background: #eee;
+        color: #000;
+        text-decoration: none;
+        transition: background .2s, color .2s;
+
+        &:hover {
+            background: #ddd;
+            color: #000;
+        }
+    }
+
+    &__button--checkout {
+        background: #000;
+        color: #fff;
+
+        &:hover {
+            background: #333;
+            color: #fff;
+        }
+    }
+
+    // Ukrycie domyślnej sumy i przycisków WooCommerce
+    .woocommerce-mini-cart__total,
+    .woocommerce-mini-cart__buttons {
+        display: none !important;
+    }
+
+    // Stan aktualizacji koszyka
+    &.is-loading {
+        .slidecart__content {
+            opacity: .5;
+            pointer-events: none;
+        }
+    }
+}
+
+// Blok ilości
+.slidecart-qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    width: fit-content;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        background: #fff;
+        color: #222;
+        cursor: pointer;
+        font-size: 18px;
+        transition: background .2s;
+
+        &:hover {
+            background: #f3f3f3;
+        }
+    }
+
+    input {
+        width: 36px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        color: #222;
+        font-size: 13px;
+        text-align: center;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            appearance: none;
+            margin: 0;
+        }
+
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+}
+
+// Cena jednostkowa
+.slidecart-product-quantity__price {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+
+    .custom-price-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+    }
+
+    .custom-price-regular {
+        font-size: 11px;
+        color: #999;
+    }
+
+    .custom-price-sale {
+        font-size: 14px;
+        color: #222;
+    }
+}
+
+body.slidecart-open,
+body.cart-popup-open {
+    overflow: hidden;
+}
+
+@media (max-width: 575px) {
+    .slidecart {
+        &__panel {
+            width: 100%;
+        }
+
+        &__header,
+        &__footer {
+            padding: 20px;
+        }
+
+        &__content {
+            padding: 16px 20px;
+        }
+
+        &__button {
+            padding: 13px;
+        }
+    }
+}

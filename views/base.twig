@@ -40,52 +40,11 @@
 
 
 
-<div class="cart-popup" id="cart-popup" aria-hidden="true">
+{# Popup potwierdzenia dodania produktu #}
+{% include 'partial/cart-popup.twig' %}
 
-    <div class="cart-popup__overlay"></div>
-
-    <div
-        class="cart-popup__content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cart-popup-title"
-    >
-
-        <button
-            type="button"
-            class="cart-popup__close"
-            aria-label="Zamknij"
-        >
-            &times;
-        </button>
-
-        <div class="cart-popup__icon">
-            <span>✓</span>
-        </div>
-
-        <h2 id="cart-popup-title">
-            Produkt dodany do koszyka
-        </h2>
-
-        <p>
-            Produkt został dodany do Twojego koszyka.
-        </p>
-
-        <div class="cart-popup__buttons">
-
-            <button type="button" class="cart-popup__continue">
-                Kontynuuj zakupy
-            </button>
-
-            <a href="{{ cart_url }}" class="cart-popup__go-cart">
-                Przejdź do koszyka
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
+{# Wysuwany koszyk #}
+{% include 'partial/slidecart.twig' %}
 
 
 </body>

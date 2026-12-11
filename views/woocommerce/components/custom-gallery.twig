@@ -1,44 +1,51 @@
-{% set product      = product is defined ? product : fn('wc_get_product') %}
-{% set main_id      = product.get_image_id() %}
-{% set gallery_ids  = product.get_gallery_image_ids() %}
-{% set image_ids    = [ main_id ]|merge( gallery_ids ) %}
 
-<div class="prodgalwrap">
-{% if image_ids %}
-  {# ---------- Slider główny ---------- #}
-  <div class="product-gallery swiper js-gallery-swiper eloelo">
-    <div class="swiper-wrapper">
-      {% for id in image_ids %}
-        {% set img = TimberImage(id) %}
-        <div class="swiper-slide">
-          <a href="{{ img.src('full') }}">
-            <img src="{{ img.src('woocommerce_single') }}"
-                 alt="{{ img.alt }}"
-                 data-zoom="{{ img.src('full') }}">
-          </a>
+{% set product = product is defined ? product : fn('wc_get_product') %}
+{% set main_id = product.get_image_id() %}
+{% set gallery_ids = product.get_gallery_image_ids() %}
+{% set image_ids = main_id ? [main_id]|merge(gallery_ids) : gallery_ids %}
+{% set gallery_layout = fn('get_option', 'demoshop_gallery_layout', 'below') %}
+
+<div class="prodgalwrap prodgalwrap--{{ gallery_layout }} {{ product_gallery|length <= 1 ? 'prodgalwrap--no-thumbs' : '' }}"
+     data-gallery-layout="{{ gallery_layout }}">
+
+    {% if image_ids %}
+
+        <div class="product-gallery swiper js-gallery-swiper eloelo">
+            <div class="swiper-wrapper">
+
+                {% for id in image_ids %}
+                    {% set img = TimberImage(id) %}
+
+                    <div class="swiper-slide">
+                        <a href="{{ img.src('full') }}">
+                            <img src="{{ img.src('woocommerce_single') }}"
+                                 alt="{{ img.alt }}"
+                                 data-zoom="{{ img.src('full') }}">
+                        </a>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
         </div>
-      {% endfor %}
-    </div>
 
-    {# Strzałki tylko jeśli więcej niż 1 zdjęcie #}
-    {# {% if image_ids|length > 1 %} #}
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
-    {# {% endif %} #}
-  </div>
+        <div class="product-gallery-thumbs swiper js-thumbs-swiper {% if image_ids|length < 2 %}hidethis{% endif %}">
+            <div class="swiper-wrapper">
 
-  {# ---------- Slider miniatur (thumbs) ---------- #}
-  {# {% if image_ids|length > 1 %} #}
-    <div class="product-gallery-thumbs swiper js-thumbs-swiper {% if image_ids|length < 2 %}hidethis{% endif %}">
-      <div class="swiper-wrapper">
-        {% for id in image_ids %}
-          {% set img = TimberImage(id) %}
-          <div class="swiper-slide">
-            <img src="{{ img.src('woocommerce_single') }}" alt="{{ img.alt }}">
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-  {# {% endif %} #}
-{% endif %}
+                {% for id in image_ids %}
+                    {% set img = TimberImage(id) %}
+
+                    <div class="swiper-slide">
+                        <img src="{{ img.src('woocommerce_single') }}"
+                             alt="{{ img.alt }}">
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    {% endif %}
+
 </div>

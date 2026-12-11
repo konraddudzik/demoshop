@@ -68,10 +68,15 @@ class StarterSite extends Site {
 		}
 
 
-
-
-		return $context;
-	}
+		$context['cart_display_mode'] = get_option(
+			'demoshop_cart_display_mode',
+			'popup'
+		);
+		$context['checkout_url'] = function_exists('wc_get_checkout_url')
+			? wc_get_checkout_url()
+			: '#';
+				return $context;
+		}
 
 	public function theme_supports() {
 		// Add default posts and comments RSS feed links to head.

@@ -8,8 +8,12 @@ jQuery(function ($) {
 
     const galleryWrapper = galleryElement.querySelector('.swiper-wrapper');
     const thumbsWrapper  = thumbsElement.querySelector('.swiper-wrapper');
+    const galleryContainer = galleryElement.closest('.prodgalwrap');
 
-    if (!galleryWrapper || !thumbsWrapper) return;
+    if (!galleryWrapper || !thumbsWrapper || !galleryContainer) return;
+
+    // Aktualny układ galerii z ustawień WooCommerce.
+    const galleryLayout = galleryContainer.dataset.galleryLayout || 'below';
 
     // ==========================================
     // ORYGINALNA GALERIA PRODUKTU
@@ -48,7 +52,6 @@ jQuery(function ($) {
 
     function destroyGallery() {
 
-        // Sprawdzamy również instancje bezpośrednio na elementach.
         if (galleryElement.swiper && !galleryElement.swiper.destroyed) {
             galleryElement.swiper.destroy(true, true);
         }
@@ -72,7 +75,24 @@ jQuery(function ($) {
     }
 
     // ==========================================
-    // INICJALIZACJA
+    // INICJALIZACJA LIGHTBOX
+    // ==========================================
+
+    function initLightbox() {
+
+        if (typeof GLightbox === 'function') {
+
+            lightbox = GLightbox({
+                selector: '.js-gallery-swiper a',
+                loop: true,
+                touchNavigation: true
+            });
+
+        }
+    }
+
+    // ==========================================
+    // INICJALIZACJA GALERII
     // ==========================================
 
     function initGallery() {
@@ -84,25 +104,47 @@ jQuery(function ($) {
         const prev = galleryElement.querySelector('.swiper-button-prev');
         const next = galleryElement.querySelector('.swiper-button-next');
 
-        // Widoczność miniatur i strzałek.
-        thumbsElement.classList.toggle('hidethis', count < 2);
+        const thumbsCount = thumbsWrapper.querySelectorAll('.swiper-slide').length;
 
+        // Widoczność strzałek.
         prev?.classList.toggle('hidethis', count < 2);
         next?.classList.toggle('hidethis', count < 2);
 
-        const thumbsCount = thumbsElement.querySelectorAll('.swiper-slide').length;
+        // KAFELKI
+        if (galleryLayout === 'grid') {
 
-        // Ukryj pasek miniaturek, jeśli jest tylko jedno zdjęcie.
+            thumbsElement.style.display = 'none';
+            thumbsElement.classList.add('hidethis');
+
+            initLightbox();
+            initZoom();
+
+            console.log('Galeria kafelkowa:', count);
+
+            return;
+        }
+
+        // MINIATURY POD LUB OBOK
         thumbsElement.style.display = thumbsCount <= 1 ? 'none' : '';
+        thumbsElement.classList.toggle('hidethis', thumbsCount < 2);
+
+        const sideLayout = galleryLayout === 'side';
+
+        // Swiper miniaturek.
         thumbsSwiper = new Swiper(thumbsElement, {
-            slidesPerView: 3,
+
+            direction: sideLayout ? 'vertical' : 'horizontal',
+
+            slidesPerView: sideLayout ? 5 : 3,
             spaceBetween: 15,
+
             freeMode: true,
             watchSlidesProgress: true,
+
             observer: true,
             observeParents: true,
 
-            breakpoints: {
+            breakpoints: sideLayout ? {} : {
                 768: {
                     slidesPerView: 3
                 },
@@ -110,6 +152,7 @@ jQuery(function ($) {
                     slidesPerView: 3
                 }
             }
+
         });
 
         // Główna galeria.
@@ -133,24 +176,14 @@ jQuery(function ($) {
 
         });
 
-        // Lightbox.
-        if (typeof GLightbox === 'function') {
-
-            lightbox = GLightbox({
-                selector: '.js-gallery-swiper a',
-                loop: true,
-                touchNavigation: true
-            });
-
-        }
-
+        initLightbox();
         initZoom();
 
-        // Aktualizacja po utworzeniu obu instancji.
         thumbsSwiper.update();
         gallerySwiper.update();
 
         console.log('Galeria zainicjalizowana:', {
+            layout: galleryLayout,
             main: gallerySwiper.slides.length,
             thumbs: thumbsSwiper.slides.length
         });
@@ -203,7 +236,7 @@ jQuery(function ($) {
     }
 
     // ==========================================
-    // BUDOWANIE GALERII ZDJĘĆ
+    // BUDOWANIE GALERII WARIANTU
     // ==========================================
 
     function buildGallery(images) {
@@ -215,7 +248,7 @@ jQuery(function ($) {
 
         images.forEach(image => {
 
-            // Główne zdjęcie.
+            // Zdjęcie główne.
             const slide = document.createElement('div');
             slide.className = 'swiper-slide';
 
@@ -259,7 +292,7 @@ jQuery(function ($) {
         galleryWrapper.innerHTML = '';
         thumbsWrapper.innerHTML  = '';
 
-        // Odtwarzamy zdjęcia główne.
+        // Oryginalne zdjęcia główne.
         originalGallery.forEach(image => {
 
             const slide = document.createElement('div');
@@ -280,7 +313,7 @@ jQuery(function ($) {
 
         });
 
-        // Odtwarzamy miniatury.
+        // Oryginalne miniatury.
         originalThumbs.forEach(image => {
 
             const slide = document.createElement('div');

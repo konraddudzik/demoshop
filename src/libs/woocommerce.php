@@ -43,7 +43,29 @@ add_filter( 'woocommerce_get_settings_products', function ( $settings ) {
             'grid'  => 'Kafelki – siatka 2 kolumny',
         ],
     ];
+    // Ustawienia koszyka.
+        $settings[] = [
+            'type' => 'title',
+            'title' => 'Ustawienia koszyka',
+            'id' => 'demoshop_cart_options',
+        ];
 
+        $settings[] = [
+            'title'   => 'Sposób wyświetlania po dodaniu produktu',
+            'desc'    => 'Wybierz, co ma się wyświetlać po dodaniu produktu do koszyka.',
+            'id'      => 'demoshop_cart_display_mode',
+            'type'    => 'select',
+            'default' => 'popup',
+            'options' => [
+                'popup'     => 'Popup – okno potwierdzenia',
+                'slidecart' => 'Slidecart – wysuwany koszyk',
+            ],
+        ];
+
+        $settings[] = [
+            'type' => 'sectionend',
+            'id'   => 'demoshop_cart_options',
+        ];
     $settings[] = [
         'type' => 'sectionend',
         'id'   => 'demoshop_archive_options',
@@ -280,13 +302,12 @@ add_filter( 'timber/context', function ( $context ) {
 } );
 
 
-
 /**
- * Aktualizacja licznika i wartości koszyka przez AJAX.
+ * Aktualizacja fragmentów koszyka AJAX.
  */
 add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
 
-    if ( ! WC()->cart ) {
+    if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
         return $fragments;
     }
 
@@ -300,5 +321,102 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
         WC()->cart->get_cart_total()
     );
 
+    $fragments['span.slidecart__count'] = sprintf(
+        '<span class="slidecart__count">(%s)</span>',
+        WC()->cart->get_cart_contents_count()
+    );
+
+    $fragments['strong.slidecart__total-value'] = sprintf(
+        '<strong class="slidecart__total-value">%s</strong>',
+        WC()->cart->get_cart_total()
+    );
+
+    ob_start();
+    woocommerce_mini_cart();
+    $mini_cart = ob_get_clean();
+
+    $fragments['div.widget_shopping_cart_content'] =
+        '<div class="widget_shopping_cart_content">' . $mini_cart . '</div>';
+
     return $fragments;
 });
+/**
+ * Własna kontrolka ilości w slidecarcie.
+ */
+add_filter( 'woocommerce_widget_cart_item_quantity', function ( $html, $cart_item, $cart_item_key ) {
+
+    $product = $cart_item['data'];
+
+    if ( ! $product || ! $product->exists() ) {
+        return $html;
+    }
+
+    $quantity = $cart_item['quantity'];
+
+    $price = apply_filters(
+    'woocommerce_cart_item_price',
+    WC()->cart->get_product_price( $product ),
+    $cart_item,
+    $cart_item_key
+);
+
+    return sprintf(
+        '<div class="slidecart-product-quantity">
+            <div class="slidecart-qty">
+                <button type="button" class="slidecart-qty__minus" aria-label="Zmniejsz ilość">−</button>
+                <input
+                    type="number"
+                    class="slidecart-qty__input"
+                    value="%1$d"
+                    min="1"
+                    step="1"
+                    data-cart-item-key="%2$s"
+                    aria-label="Ilość produktu"
+                >
+                <button type="button" class="slidecart-qty__plus" aria-label="Zwiększ ilość">+</button>
+            </div>
+            <span class="slidecart-product-quantity__price">%3$s</span>
+        </div>',
+        $quantity,
+        esc_attr( $cart_item_key ),
+        $price
+    );
+
+}, 10, 3 );
+/**
+ * AJAX – aktualizacja ilości produktu w slidecarcie.
+ */
+add_action( 'wp_ajax_demoshop_update_cart_quantity', 'demoshop_update_cart_quantity' );
+add_action( 'wp_ajax_nopriv_demoshop_update_cart_quantity', 'demoshop_update_cart_quantity' );
+
+function demoshop_update_cart_quantity() {
+
+    check_ajax_referer( 'demoshop_update_cart', 'nonce' );
+
+    if ( ! WC()->cart ) {
+        wp_send_json_error();
+    }
+
+    $cart_item_key = isset( $_POST['cart_item_key'] )
+        ? sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ) )
+        : '';
+
+    $quantity = isset( $_POST['quantity'] )
+        ? absint( $_POST['quantity'] )
+        : 1;
+
+    if ( ! $cart_item_key || ! isset( WC()->cart->get_cart()[ $cart_item_key ] ) ) {
+        wp_send_json_error([
+            'message' => 'Nie znaleziono produktu w koszyku.',
+        ]);
+    }
+
+    WC()->cart->set_quantity( $cart_item_key, $quantity, true );
+
+    // Pobieramy aktualne fragmenty WooCommerce.
+    $fragments = apply_filters( 'woocommerce_add_to_cart_fragments', [] );
+
+    wp_send_json_success([
+        'fragments' => $fragments,
+    ]);
+}

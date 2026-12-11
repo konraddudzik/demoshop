@@ -154,6 +154,28 @@ body.no-scroll {
                     display: none;
                 }
             }
+            &--wishlist{
+                position: relative;
+                .wishlist_products_counter {
+                    position: absolute;
+                    min-width: 16px;
+                    height: 16px;
+                    right: -5px;
+                    top:-5px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 3px;
+                    background-color: $accent-color;
+                    color: #000;
+                    font-family: Montserrat;
+                    font-size: 0.6em;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                }
+            }
             &--cart{
                 @include to (600px){
                     margin-right: 10px;

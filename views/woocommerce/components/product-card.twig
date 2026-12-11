@@ -3,7 +3,7 @@
 {% set post = item.post %}
 
 <article class="product-card">
-
+    {{ function('do_shortcode', '[ti_wishlist_loop_button product_id="' ~ product.get_id() ~ '"]')|raw }}
     <a class="product-card__image" href="{{ post.link }}">
 
         {# {% if product.is_on_sale() %}

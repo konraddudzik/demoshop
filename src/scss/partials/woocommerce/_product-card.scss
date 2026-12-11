@@ -266,6 +266,18 @@
             height: 17px;
         }
     }
+    .tinv-wraper{
+        right: 10px;
+        left: unset !important;
+        .tinvwl-loop{
+            width: 33px !important;
+            height: 33px !important;
+            img{
+                max-width: 33px !important;
+                max-height: 33px !important;
+            }
+        }
+    }
 }
 
 @media (max-width: 767px) {
