@@ -31,6 +31,18 @@ add_filter( 'woocommerce_get_settings_products', function ( $settings ) {
         'type'    => 'checkbox',
         'default' => 'no',
     ];
+    $settings[] = [
+        'title'   => 'Układ galerii produktu',
+        'desc'    => 'Wybierz sposób wyświetlania zdjęć na stronie produktu.',
+        'id'      => 'demoshop_gallery_layout',
+        'type'    => 'select',
+        'default' => 'below',
+        'options' => [
+            'below' => 'Miniatury pod głównym zdjęciem',
+            'side'  => 'Miniatury obok głównego zdjęcia',
+            'grid'  => 'Kafelki – siatka 2 kolumny',
+        ],
+    ];
 
     $settings[] = [
         'type' => 'sectionend',

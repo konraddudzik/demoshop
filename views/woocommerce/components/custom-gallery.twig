@@ -3,6 +3,7 @@
 {% set gallery_ids  = product.get_gallery_image_ids() %}
 {% set image_ids    = [ main_id ]|merge( gallery_ids ) %}
 
+<div class="prodgalwrap">
 {% if image_ids %}
   {# ---------- Slider główny ---------- #}
   <div class="product-gallery swiper js-gallery-swiper eloelo">
@@ -20,14 +21,14 @@
     </div>
 
     {# Strzałki tylko jeśli więcej niż 1 zdjęcie #}
-    {% if image_ids|length > 1 %}
+    {# {% if image_ids|length > 1 %} #}
       <div class="swiper-button-prev"></div>
       <div class="swiper-button-next"></div>
-    {% endif %}
+    {# {% endif %} #}
   </div>
 
   {# ---------- Slider miniatur (thumbs) ---------- #}
-  {% if image_ids|length > 1 %}
+  {# {% if image_ids|length > 1 %} #}
     <div class="product-gallery-thumbs swiper js-thumbs-swiper {% if image_ids|length < 2 %}hidethis{% endif %}">
       <div class="swiper-wrapper">
         {% for id in image_ids %}
@@ -38,5 +39,6 @@
         {% endfor %}
       </div>
     </div>
-  {% endif %}
+  {# {% endif %} #}
 {% endif %}
+</div>

@@ -73,7 +73,7 @@
                 flex-wrap: wrap;
             }
             .entry-images{
-                width: calc(58% - 15px);
+                width: calc(48% - 15px);
                 @include to (1000px){
                     width: 100%;
                 }
@@ -132,7 +132,7 @@
                 }
             }
             .summary.entry-summary{
-                width: calc(41% - 15px) !important;
+                width: calc(50% - 15px) !important;
                 @include to (1000px){
                     width: 100% !important;
                     max-width: 720px;

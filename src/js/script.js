@@ -15,7 +15,7 @@ import './libs/slider';
 import './libs/other';
 import './libs/menumobile';
 import './libs/product';
-import './libs/product-gallery';
+// import './libs/product-gallery';
 // import './libs/ins';
 
 // import './libs/counts';

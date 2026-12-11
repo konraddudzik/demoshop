@@ -104,6 +104,86 @@ add_action( 'wp', function () {
 	}, 20 );
 }, 20 );
 
+
+/**
+ * Własna galeria zdjęć dla wariantów WooCommerce.
+ * WooCommerce 11.1+ udostępnia natywne galerie wariantów.
+ */
+
+add_filter( 'woocommerce_available_variation', function ( $data, $product, $variation ) {
+
+    if ( ! $variation instanceof WC_Product_Variation ) {
+        return $data;
+    }
+
+    // Pobieramy wyłącznie zdjęcia galerii przypisane do wariantu.
+    $gallery_ids = $variation->get_gallery_image_ids();
+
+    // Brak własnej galerii wariantu = przywrócenie galerii produktu.
+    	$variation_image_id = absint(
+			get_post_meta( $variation->get_id(), '_thumbnail_id', true )
+		);
+
+		// Wariant nie ma ani własnego zdjęcia głównego, ani galerii.
+		if ( empty( $variation_image_id ) && empty( $gallery_ids ) ) {
+			$data['custom_gallery'] = array();
+			return $data;
+		}
+
+		// Wariant ma przynajmniej jedno własne zdjęcie.
+		$image_ids = array_merge(
+			$variation_image_id ? array( $variation_image_id ) : array(),
+			$gallery_ids
+		);
+
+    // Własne zdjęcie główne wariantu (bez dziedziczenia zdjęcia produktu).
+    $variation_image_id = absint(
+        get_post_meta( $variation->get_id(), '_thumbnail_id', true )
+    );
+
+    $image_ids = array_merge(
+        $variation_image_id ? array( $variation_image_id ) : array(),
+        $gallery_ids
+    );
+
+    $image_ids = array_values(
+        array_unique(
+            array_filter( array_map( 'absint', $image_ids ) )
+        )
+    );
+
+    $gallery = array();
+
+    foreach ( $image_ids as $image_id ) {
+
+        if ( ! wp_attachment_is_image( $image_id ) ) {
+            continue;
+        }
+
+        $single = wp_get_attachment_image_src( $image_id, 'woocommerce_single' );
+        $full   = wp_get_attachment_image_src( $image_id, 'full' );
+        $thumb  = wp_get_attachment_image_src( $image_id, 'woocommerce_thumbnail' );
+
+        if ( ! $single || ! $full ) {
+            continue;
+        }
+
+        $gallery[] = array(
+            'id'    => $image_id,
+            'src'   => $single[0],
+            'full'  => $full[0],
+            'thumb' => $thumb ? $thumb[0] : $single[0],
+            'alt'   => get_post_meta( $image_id, '_wp_attachment_image_alt', true ),
+        );
+    }
+
+    $data['custom_gallery'] = $gallery;
+
+    return $data;
+
+}, 10, 3 );
+
+
 // zmiana miejsca titla w product
 remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_title', 5 );
 add_action( 'woocommerce_before_single_product', 'woocommerce_template_single_title', 15 );
